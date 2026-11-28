@@ -4,6 +4,7 @@ import React, { useState, useMemo } from "react"
 import { Youtube, Users, Eye, Sparkles, Flame, PlayCircle, Grid, ListFilter } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { OFFICIAL_YOUTUBE_CHANNEL } from "@/lib/youtube-data"
+import { YOUTUBE_CHANNEL_INFO } from "@/lib/radio-content"
 import { fetchLatestVideos, fetchShorts, fetchPopularVideos, fetchPlaylists } from "@/lib/youtube-service"
 import { useYouTube, useYouTubePlaylists, useYouTubeChannelStats } from "@/lib/use-youtube"
 import { VideoCard } from "@/components/video-card"
@@ -73,6 +74,9 @@ export function YouTubeHub() {
                                 </h1>
                                 <p className="text-zinc-300 text-sm md:text-base mt-2 max-w-xl font-medium">
                                     Catch up on high-definition interviews, trending shorts, kids storytime, and Indian Subcontinent community events.
+                                </p>
+                                <p className="mt-2 text-xs font-bold uppercase tracking-wider text-zinc-400">
+                                    {YOUTUBE_CHANNEL_INFO.country} · Joined {YOUTUBE_CHANNEL_INFO.joined}
                                 </p>
                             </div>
                         </div>

@@ -198,7 +198,26 @@
     { "id": "v4aHBeSlD6I", "title": "Health Beyond Borders | RadioNyra Podcast", "host": "Radio Nyra", "category": "Podcast" },
     { "id": "QU4SrKGGG0M", "title": "H-1B & Green Card Updates | Brown Immigration Law", "host": "Brown Immigration Law", "category": "Community & Information" }
   ],
-  "events": [],
+  "events": [
+    {
+      "title": "MATA Dussehra & Diwali Celebration 🌼🪔",
+      "date": "Sunday, November 29, 2026",
+      "time": "12:00 PM – 6:00 PM EST",
+      "location": "TMSA Cary",
+      "venue": "312 Gregson Dr, Cary, NC 27511",
+      "type": "MATA NC · In association with Radio Nyra",
+      "image": "/images/events/mata-dussehra-diwali-2026.png",
+      "imageAspect": "flyer",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSdQeAhaBnjnqtEpFfVB5XGjZKwibTda82q30dGF14iSzxlpnw/viewform?usp=publish-editor",
+      "startDate": "2026-11-29T12:00:00-05:00",
+      "endDate": "2026-11-29T18:00:00-05:00",
+      "offer": "Volunteer & participant registration",
+      "description": "Dear MATA Families & Friends, join us for an afternoon of devotion, culture, and festive celebrations honoring Telugu heritage. Special presentation: “Navarasalu” by Sri Vogeti Naga Venkata Ramana Murthy Garu, featuring devotional music, soulful raagas, and storytelling. Karthika Masam special: Sri Lakshmi Devi Kumkum Archana. Highlights include cultural programs, folk and semi-classical dances, vendor and food stalls, and more. Register to volunteer or participate. Vendor stall inquiries: Ravi Kishore Lamu, (646) 338-0015; Radha Kancharla, (919) 244-1321. Bringing communities together through culture, devotion, and sustainability.",
+      "cta": "Register Now",
+      "organizer": "Mana American Telugu Association (MATA) NC",
+      "attendanceMode": "https://schema.org/OfflineEventAttendanceMode"
+    }
+  ],
   "announcements": ["Diwali wishes from Team Radio Nyra."],
   "news": [
     {
@@ -221,11 +240,15 @@
     { "value": "8+", "label": "marketing channels across media" }
   ],
   "youtubeStats": [
-    { "value": "1.08K", "label": "subscribers" },
-    { "value": "310", "label": "videos" },
-    { "value": "185,444", "label": "views" },
-    { "value": "25,000+", "label": "watch hours" }
+    { "value": "1.15K", "label": "subscribers" },
+    { "value": "325", "label": "videos" },
+    { "value": "203,824", "label": "views" }
   ],
+  "youtubeChannelInfo": {
+    "handle": "@RadioNyraUSA",
+    "country": "United States",
+    "joined": "February 17, 2021"
+  },
   "partners": ["Apna Bazar", "Spices Hut", "Sangam Mart", "Bombay Central", "Autopark Honda", "BMW of Raleigh", "Brown Immigration Law", "Khanna and Sons Jewelers", "Raj Jewels", "Tanishq USA", "UNC Health", "Allstate", "Publix", "Mercedes-Benz", "ZEE5", "Major League Cricket", "and others"],
   "partnerLogos": [
     { "name": "Apna Bazar", "image": "/images/partners/Apna Bazar.jpg" },

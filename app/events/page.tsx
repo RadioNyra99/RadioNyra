@@ -33,8 +33,9 @@ export default function EventsPage() {
                 "@type": "Event",
                 name: event.title,
                 eventStatus: "https://schema.org/EventScheduled",
-                eventAttendanceMode: "https://schema.org/MixedEventAttendanceMode",
+                eventAttendanceMode: event.attendanceMode || "https://schema.org/MixedEventAttendanceMode",
                 startDate: event.startDate,
+                endDate: event.endDate,
                 location: {
                     "@type": "Place",
                     name: event.location,
@@ -42,8 +43,8 @@ export default function EventsPage() {
                 },
                 organizer: {
                     "@type": "Organization",
-                    name: "Radio Nyra",
-                    url: "https://www.radionyra.com/",
+                    name: event.organizer || "Radio Nyra",
+                    url: event.organizer ? undefined : "https://www.radionyra.com/",
                 },
                 description: event.description,
                 image: event.image ? `https://www.radionyra.com${event.image}` : undefined,
@@ -113,7 +114,7 @@ export default function EventsPage() {
                                 const EventCard = (
                                     <div className="group bg-card border border-border overflow-hidden hover:border-primary transition-colors h-full">
                                         {ev.image && (
-                                            <div className={`relative bg-muted overflow-hidden ${ev.imageAspect === "landscape" ? "aspect-[16/10]" : "aspect-[4/5]"}`}>
+                                            <div className={`relative bg-muted overflow-hidden ${ev.imageAspect === "landscape" ? "aspect-[16/10]" : ev.imageAspect === "flyer" ? "aspect-[9/20]" : "aspect-[4/5]"}`}>
                                                 <img
                                                     src={ev.image}
                                                     alt={`${ev.title} flyer`}

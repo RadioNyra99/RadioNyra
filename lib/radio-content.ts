@@ -28,6 +28,7 @@ export const RADIO_VIDEOS = radioContent.videos
 export const RADIO_EVENTS = radioContent.events
 export const AUDIENCE_STATS = radioContent.audienceStats
 export const YOUTUBE_STATS = radioContent.youtubeStats
+export const YOUTUBE_CHANNEL_INFO = radioContent.youtubeChannelInfo
 export const RADIO_FREQUENCIES = radioContent.frequencies
 export const RADIO_PARTNERS = radioContent.partners
 export const RADIO_PARTNER_LOGOS = radioContent.partnerLogos

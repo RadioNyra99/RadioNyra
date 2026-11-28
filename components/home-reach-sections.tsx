@@ -109,7 +109,6 @@ export function AudienceReachSection() {
                   <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary/10 text-primary"><Icon className="h-5 w-5" aria-hidden /></span>
                   <p className="mt-3 text-2xl font-black tracking-tight text-foreground sm:text-3xl">{stat.value}</p>
                   <p className="mt-1 max-w-36 text-[9px] font-extrabold uppercase leading-snug tracking-[.08em] text-muted-foreground sm:text-[10px]">{stat.label}</p>
-                  {"source" in stat && stat.source && <p className="mt-1 text-[10px] text-muted-foreground">Source: {stat.source}</p>}
                 </article>
               )
             })}

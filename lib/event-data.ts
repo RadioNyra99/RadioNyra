@@ -8,9 +8,12 @@ export type UpcomingEvent = {
   venue: string
   type: string
   image: string
-  imageAspect: "portrait" | "landscape"
+  imageAspect: "portrait" | "landscape" | "flyer"
   link: string
   startDate: string
+  endDate?: string
+  organizer?: string
+  attendanceMode?: string
   doorsOpen?: string
   price: string
   description: string
@@ -60,9 +63,12 @@ export const upcomingEvents: UpcomingEvent[] = RADIO_EVENTS.map((event) => ({
   venue: event.venue,
   type: event.type,
   image: event.image,
-  imageAspect: event.imageAspect === "landscape" ? "landscape" : "portrait",
+  imageAspect: event.imageAspect === "landscape" ? "landscape" : event.imageAspect === "flyer" ? "flyer" : "portrait",
   link: event.url,
   startDate: event.startDate,
+  endDate: event.endDate,
+  organizer: event.organizer,
+  attendanceMode: event.attendanceMode,
   doorsOpen: event.doors,
   price: event.offer,
   description: event.description,

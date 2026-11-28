@@ -8,6 +8,7 @@ import { getLiveYouTubeStats, getLiveSocialFeed, LiveChannelStats, LiveSocialFee
 import { getSocialSettings } from "@/lib/social-config"
 import { trackEvent } from "@/lib/analytics"
 import { SOCIAL_LINKS } from "@/lib/site-data"
+import { YOUTUBE_STATS } from "@/lib/radio-content"
 import { SocialBrandIcon } from "@/components/social-brand-icon"
 
 export function SocialHub() {
@@ -84,7 +85,7 @@ export function SocialHub() {
                             <span className="font-extrabold text-sm">{social.label}</span>
                             <span className="mt-1 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
                                 {social.id === "youtube"
-                                    ? ytStats?.subscriberCount ? `${ytStats.subscriberCount} Subs` : "Official Channel"
+                                    ? `${ytStats?.subscriberCount ?? YOUTUBE_STATS.find((stat) => stat.label === "subscribers")?.value ?? "Official Channel"} Subs`
                                     : social.id === "instagram" ? settings.instagram.handle
                                     : social.id === "facebook" ? "Radio Nyra USA"
                                     : social.id === "tiktok" ? settings.tiktok.handle

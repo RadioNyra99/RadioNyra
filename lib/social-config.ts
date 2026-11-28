@@ -18,6 +18,8 @@ export interface SocialMediaSettings {
     youtube: SocialPlatformConfig & { channelId: string };
     instagram: SocialPlatformConfig;
     facebook: SocialPlatformConfig;
+    tiktok: SocialPlatformConfig;
+    x: SocialPlatformConfig;
     linkedin: SocialPlatformConfig;
     whatsapp: SocialPlatformConfig;
     telegram: SocialPlatformConfig;
@@ -32,7 +34,7 @@ export const DEFAULT_SOCIAL_SETTINGS: SocialMediaSettings = {
         enabled: true,
         handle: "@RadioNyraUSA",
         channelId: "UC9VgB6gNRgANFfv6LGZuAlw",
-        url: "https://www.youtube.com/channel/UC9VgB6gNRgANFfv6LGZuAlw",
+        url: "https://www.youtube.com/@RadioNyraUSA",
         apiKeyEnv: "NEXT_PUBLIC_YOUTUBE_API_KEY",
     },
     instagram: {
@@ -50,6 +52,20 @@ export const DEFAULT_SOCIAL_SETTINGS: SocialMediaSettings = {
         handle: "Radio Nyra USA",
         url: "https://www.facebook.com/radionyrausa",
         apiKeyEnv: "NEXT_PUBLIC_FACEBOOK_PAGE_ACCESS_TOKEN",
+    },
+    tiktok: {
+        id: "tiktok",
+        name: "TikTok",
+        enabled: true,
+        handle: "@radionyrausa",
+        url: "https://www.tiktok.com/@radionyrausa",
+    },
+    x: {
+        id: "x",
+        name: "X",
+        enabled: true,
+        handle: "@Radionyrausa",
+        url: "https://x.com/Radionyrausa",
     },
     linkedin: {
         id: "linkedin",

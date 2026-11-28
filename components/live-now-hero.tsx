@@ -2,13 +2,15 @@
 
 import React, { useState, useEffect } from "react"
 import Link from "next/link"
-import { Pause, Play, CalendarDays, ChevronRight, Facebook, Instagram, Youtube } from "lucide-react"
+import { Pause, Play, CalendarDays, ChevronRight, Youtube } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useAudio } from "@/components/audio-context"
 import { STATIONS } from "@/lib/stations"
 import { cn } from "@/lib/utils"
 import { getLiveHindiShow, getLiveTeluguShow, getEasternTime, type LiveShowInfo, type EasternTime } from "@/lib/live-schedule-service"
 import { HomeFrequencyBanner } from "@/components/home-frequency-banner"
+import { SOCIAL_LINKS } from "@/lib/site-data"
+import { SocialBrandIcon } from "@/components/social-brand-icon"
 
 /**
  * Live radio hero — the first thing a visitor sees.
@@ -234,38 +236,23 @@ export function LiveNowHero() {
             </div>
 
             {/* Social Media Channels */}
-            <div className="mt-5 flex items-center gap-3">
+            <div className="mt-5 flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3">
               <span className="text-[11px] font-extrabold uppercase tracking-widest text-white/50">Follow Us:</span>
-              <a
-                href="https://facebook.com/radionyrausa"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Radio Nyra on Facebook"
-                title="Follow Radio Nyra on Facebook"
-                className="group flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/80 transition-all hover:scale-110 hover:border-[#1877F2] hover:bg-[#1877F2] hover:text-white hover:shadow-lg hover:shadow-[#1877F2]/30"
-              >
-                <Facebook className="h-4 w-4 fill-current transition-transform group-hover:scale-110" />
-              </a>
-              <a
-                href="https://instagram.com/radionyrausa"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Radio Nyra on Instagram"
-                title="Follow Radio Nyra on Instagram"
-                className="group flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/80 transition-all hover:scale-110 hover:border-pink-500 hover:bg-gradient-to-tr hover:from-amber-500 hover:via-pink-500 hover:to-purple-600 hover:text-white hover:shadow-lg hover:shadow-pink-500/30"
-              >
-                <Instagram className="h-4 w-4 transition-transform group-hover:scale-110" />
-              </a>
-              <a
-                href="https://youtube.com/@radionyrausa"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Radio Nyra on YouTube"
-                title="Subscribe to Radio Nyra on YouTube"
-                className="group flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/80 transition-all hover:scale-110 hover:border-[#FF0000] hover:bg-[#FF0000] hover:text-white hover:shadow-lg hover:shadow-red-600/30"
-              >
-                <Youtube className="h-4 w-4 fill-current transition-transform group-hover:scale-110" />
-              </a>
+              <div className="flex flex-wrap items-center gap-2">
+                {SOCIAL_LINKS.map((social) => (
+                  <a
+                    key={social.id}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Follow Radio Nyra USA on ${social.label}`}
+                    title={`Follow Radio Nyra USA on ${social.label}`}
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/35 hover:bg-white/10 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-300"
+                  >
+                    <SocialBrandIcon platform={social.id} className="h-5 w-5" />
+                  </a>
+                ))}
+              </div>
             </div>
 
           </div>

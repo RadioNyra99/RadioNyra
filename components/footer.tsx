@@ -1,8 +1,9 @@
 import Link from "next/link"
 import { Headphones, Megaphone } from "lucide-react"
-import { SOCIAL_LINKS } from "@/lib/site-data"
+import { ADDITIONAL_SOCIAL_LINKS, SOCIAL_LINKS } from "@/lib/site-data"
 import { RADIO_CONTENT, RADIO_FREQUENCIES } from "@/lib/radio-content"
 import { NewsletterSection } from "@/components/newsletter-section"
+import { SocialBrandIcon } from "@/components/social-brand-icon"
 
 const quickLinks = [
   { label: "Shows & Schedule", href: "/shows" },
@@ -35,8 +36,33 @@ export function Footer() {
               <span><span className="block text-xl font-black tracking-tight">Radio Nyra</span><span className="mt-1 block text-[9px] font-extrabold uppercase tracking-[.16em] text-white/45">Community Media Network USA</span></span>
             </Link>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-white/60">Hindi and Telugu community radio, podcasts, news, and stories from Raleigh–Durham, North Carolina.</p>
-            <div className="mt-5 flex flex-wrap gap-2">
-              {SOCIAL_LINKS.map((social) => <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.label} title={social.label} className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white/65 transition-colors hover:border-white/40 hover:bg-white/10 hover:text-white"><social.icon className="h-4 w-4" /></a>)}
+            <div className="mt-5 flex flex-wrap gap-3" role="group" aria-label="Follow Radio Nyra USA">
+              {SOCIAL_LINKS.map((social) => (
+                <a
+                  key={social.id}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Follow Radio Nyra USA on ${social.label}`}
+                  title={`Follow Radio Nyra USA on ${social.label}`}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/35 hover:bg-white/10 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b1631]"
+                >
+                  <SocialBrandIcon platform={social.id} className="h-6 w-6" />
+                </a>
+              ))}
+              {ADDITIONAL_SOCIAL_LINKS.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Follow Radio Nyra USA on ${social.label}`}
+                  title={`Follow Radio Nyra USA on ${social.label}`}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/35 hover:bg-white/10 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b1631]"
+                >
+                  <social.icon className={`h-5 w-5 ${social.label === "LinkedIn" ? "text-[#0A66C2]" : "text-[#26A5E4]"}`} aria-hidden />
+                </a>
+              ))}
             </div>
             <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs text-white/70">
               <a className="inline-flex items-center gap-2 hover:text-white" href={`tel:${RADIO_CONTENT.contact.phone.replace(/[^+\d]/g, "")}`}><Headphones className="h-3.5 w-3.5 text-red-300" />General: {RADIO_CONTENT.contact.phone}</a>

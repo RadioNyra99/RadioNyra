@@ -112,8 +112,9 @@ export default function RootLayout({
         "sameAs": [
           "https://facebook.com/radionyrausa",
           "https://instagram.com/radionyrausa",
-          "https://twitter.com/NyraUsa",
-          "https://youtube.com/c/RadioNyraUSA",
+          "https://x.com/Radionyrausa",
+          "https://www.youtube.com/@RadioNyraUSA",
+          "https://www.tiktok.com/@radionyrausa",
           "https://linkedin.com/company/radionyrausa",
           "https://t.me/radionyra"
         ]

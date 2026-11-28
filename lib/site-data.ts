@@ -1,17 +1,12 @@
 import {
   Building2,
   Car,
-  Facebook,
   Globe,
   Headphones,
   Home,
-  Instagram,
   Linkedin,
-  MessageCircle,
   Send,
   Smartphone,
-  Twitter,
-  Youtube,
 } from "lucide-react"
 
 export const CONTACT_INFO = {
@@ -35,12 +30,18 @@ export const CONTACT_INFO = {
 }
 
 export const SOCIAL_LINKS = [
-  { label: "Facebook", href: "https://facebook.com/radionyrausa", icon: Facebook },
-  { label: "Instagram", href: "https://instagram.com/radionyrausa", icon: Instagram },
-  { label: "YouTube", href: "https://youtube.com/c/RadioNyraUSA", icon: Youtube },
+  { id: "instagram", label: "Instagram", href: "https://www.instagram.com/radionyrausa" },
+  { id: "facebook", label: "Facebook", href: "https://www.facebook.com/radionyrausa" },
+  { id: "youtube", label: "YouTube", href: "https://www.youtube.com/@RadioNyraUSA" },
+  { id: "tiktok", label: "TikTok", href: "https://www.tiktok.com/@radionyrausa" },
+  { id: "x", label: "X", href: "https://x.com/Radionyrausa" },
+  { id: "whatsapp", label: "WhatsApp", href: CONTACT_INFO.whatsappHref },
+] as const
+
+export type SocialPlatform = (typeof SOCIAL_LINKS)[number]["id"]
+
+export const ADDITIONAL_SOCIAL_LINKS = [
   { label: "LinkedIn", href: "https://linkedin.com/company/radionyrausa", icon: Linkedin },
-  { label: "Twitter/X", href: "https://twitter.com/NyraUsa", icon: Twitter },
-  { label: "WhatsApp", href: CONTACT_INFO.whatsappHref, icon: MessageCircle },
   { label: "Telegram", href: "https://t.me/radionyra", icon: Send },
 ]
 

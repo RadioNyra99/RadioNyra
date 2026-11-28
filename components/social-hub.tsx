@@ -1,12 +1,14 @@
 "use client"
 
 import React, { useState, useEffect } from "react"
-import { Instagram, Facebook, Linkedin, Youtube, MessageCircle, Send, Mail, CheckCircle2, ArrowUpRight, Radio, ExternalLink } from "lucide-react"
+import { Linkedin, Send, Mail, CheckCircle2, ArrowUpRight, Radio } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { getLiveYouTubeStats, getLiveSocialFeed, LiveChannelStats, LiveSocialFeedItem } from "@/lib/social-service"
 import { getSocialSettings } from "@/lib/social-config"
 import { trackEvent } from "@/lib/analytics"
+import { SOCIAL_LINKS } from "@/lib/site-data"
+import { SocialBrandIcon } from "@/components/social-brand-icon"
 
 export function SocialHub() {
     const [email, setEmail] = useState("");
@@ -63,49 +65,34 @@ export function SocialHub() {
                         Connect With Radio Nyra Across Channels
                     </h1>
                     <p className="text-muted-foreground text-sm md:text-base font-medium mt-3">
-                        Stay connected with real-time updates from our official YouTube, Instagram, Facebook, LinkedIn, WhatsApp, and Telegram platforms.
+                        Stay connected with Radio Nyra on Instagram, Facebook, YouTube, TikTok, and X, along with LinkedIn, WhatsApp, and Telegram.
                     </p>
                 </div>
 
                 {/* Quick Join Social Buttons */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mb-14">
-                    {/* YouTube */}
-                    <a
-                        href={settings.youtube.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex flex-col items-center justify-center p-5 rounded-2xl bg-red-600 text-white shadow-lg hover:shadow-2xl hover:scale-105 transition-all group cursor-pointer"
-                    >
-                        <Youtube className="w-8 h-8 mb-2 group-hover:scale-110 transition-transform" />
-                        <span className="font-extrabold text-sm">YouTube</span>
-                        <span className="text-[10px] opacity-90 uppercase tracking-widest font-bold mt-1">
-                            {ytStats?.subscriberCount ? `${ytStats.subscriberCount} Subs` : "Official Channel"}
-                        </span>
-                    </a>
-
-                    {/* Instagram */}
-                    <a
-                        href={settings.instagram.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex flex-col items-center justify-center p-5 rounded-2xl bg-gradient-to-br from-purple-600 via-pink-600 to-orange-500 text-white shadow-lg hover:shadow-2xl hover:scale-105 transition-all group cursor-pointer"
-                    >
-                        <Instagram className="w-8 h-8 mb-2 group-hover:rotate-12 transition-transform" />
-                        <span className="font-extrabold text-sm">Instagram</span>
-                        <span className="text-[10px] opacity-90 uppercase tracking-widest font-bold mt-1">{settings.instagram.handle}</span>
-                    </a>
-
-                    {/* Facebook */}
-                    <a
-                        href={settings.facebook.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex flex-col items-center justify-center p-5 rounded-2xl bg-blue-600 text-white shadow-lg hover:shadow-2xl hover:scale-105 transition-all group cursor-pointer"
-                    >
-                        <Facebook className="w-8 h-8 mb-2 group-hover:scale-110 transition-transform" />
-                        <span className="font-extrabold text-sm">Facebook</span>
-                        <span className="text-[10px] opacity-90 uppercase tracking-widest font-bold mt-1">Radio Nyra USA</span>
-                    </a>
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mb-14">
+                    {SOCIAL_LINKS.map((social) => (
+                        <a
+                            key={social.id}
+                            href={social.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`Follow Radio Nyra USA on ${social.label}`}
+                            className="group flex flex-col items-center justify-center rounded-2xl border border-border/80 bg-card p-5 text-foreground shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                        >
+                            <SocialBrandIcon platform={social.id} className="mb-2 h-8 w-8 transition-transform group-hover:scale-110" />
+                            <span className="font-extrabold text-sm">{social.label}</span>
+                            <span className="mt-1 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+                                {social.id === "youtube"
+                                    ? ytStats?.subscriberCount ? `${ytStats.subscriberCount} Subs` : "Official Channel"
+                                    : social.id === "instagram" ? settings.instagram.handle
+                                    : social.id === "facebook" ? "Radio Nyra USA"
+                                    : social.id === "tiktok" ? settings.tiktok.handle
+                                    : social.id === "whatsapp" ? "Community chat"
+                                    : settings.x.handle}
+                            </span>
+                        </a>
+                    ))}
 
                     {/* LinkedIn */}
                     <a
@@ -117,18 +104,6 @@ export function SocialHub() {
                         <Linkedin className="w-8 h-8 mb-2 group-hover:scale-110 transition-transform" />
                         <span className="font-extrabold text-sm">LinkedIn</span>
                         <span className="text-[10px] opacity-90 uppercase tracking-widest font-bold mt-1">Official Page</span>
-                    </a>
-
-                    {/* WhatsApp */}
-                    <a
-                        href={settings.whatsapp.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex flex-col items-center justify-center p-5 rounded-2xl bg-emerald-600 text-white shadow-lg hover:shadow-2xl hover:scale-105 transition-all group cursor-pointer"
-                    >
-                        <MessageCircle className="w-8 h-8 mb-2 group-hover:scale-110 transition-transform" />
-                        <span className="font-extrabold text-sm">WhatsApp</span>
-                        <span className="text-[10px] opacity-90 uppercase tracking-widest font-bold mt-1">Community</span>
                     </a>
 
                     {/* Telegram */}

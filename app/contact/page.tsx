@@ -1,20 +1,18 @@
 import type { Metadata } from "next"
 import {
-  Facebook,
-  Instagram,
   Linkedin,
   Mail,
   MapPin,
   MessageCircle,
   Phone,
   Send,
-  Twitter,
-  Youtube,
 } from "lucide-react"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { InquiryForm } from "@/components/inquiry-form"
 import { RADIO_CONTENT, RADIO_FREQUENCIES } from "@/lib/radio-content"
+import { SOCIAL_LINKS } from "@/lib/site-data"
+import { SocialBrandIcon } from "@/components/social-brand-icon"
 
 export const metadata: Metadata = {
   title: "Contact Radio Nyra",
@@ -22,12 +20,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 }
 
-const socials = [
-  { label: "Facebook", href: "https://facebook.com/radionyrausa", icon: Facebook },
-  { label: "Instagram", href: "https://instagram.com/radionyrausa", icon: Instagram },
-  { label: "YouTube", href: "https://youtube.com/c/RadioNyraUSA", icon: Youtube },
+const supplementalSocials = [
   { label: "LinkedIn", href: "https://linkedin.com/company/radionyrausa", icon: Linkedin },
-  { label: "X", href: "https://twitter.com/NyraUsa", icon: Twitter },
   { label: "Telegram", href: "https://t.me/radionyra", icon: Send },
 ]
 
@@ -132,8 +126,13 @@ export default function ContactPage() {
           <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 px-4 sm:flex-row sm:px-6">
             <div className="text-center sm:text-left"><p className="text-sm font-bold">Follow Radio Nyra</p><p className="mt-1 text-xs text-muted-foreground">Keep up with shows, stories, and community events.</p></div>
             <div className="flex flex-wrap justify-center gap-2">
-              {socials.map((social) => (
-                <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.label} title={social.label} className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:border-primary hover:text-primary">
+              {SOCIAL_LINKS.map((social) => (
+                <a key={social.id} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={`Follow Radio Nyra USA on ${social.label}`} title={`Follow Radio Nyra USA on ${social.label}`} className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                  <SocialBrandIcon platform={social.id} className="h-6 w-6" />
+                </a>
+              ))}
+              {supplementalSocials.map((social) => (
+                <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={`Radio Nyra on ${social.label}`} title={`Radio Nyra on ${social.label}`} className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:border-primary hover:text-primary">
                   <social.icon className="h-4 w-4" aria-hidden />
                 </a>
               ))}

@@ -90,7 +90,7 @@ export const trackYouTubeSubscribe = (source: string) => {
         category: 'YouTube',
         action: 'youtube_subscribe_click',
         label: source,
-        metadata: { channelUrl: 'https://youtube.com/c/RadioNyraUSA' }
+        metadata: { channelUrl: 'https://www.youtube.com/@RadioNyraUSA' }
     });
 };
 

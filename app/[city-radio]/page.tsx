@@ -71,7 +71,9 @@ export default async function CityRadioPage({ params }: { params: Params }) {
         sameAs: [
           "https://facebook.com/radionyrausa",
           "https://instagram.com/radionyrausa",
-          "https://youtube.com/c/RadioNyraUSA",
+          "https://www.youtube.com/@RadioNyraUSA",
+          "https://www.tiktok.com/@radionyrausa",
+          "https://x.com/Radionyrausa",
           "https://linkedin.com/company/radionyrausa",
         ],
       },

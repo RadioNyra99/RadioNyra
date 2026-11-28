@@ -3,11 +3,13 @@
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { useTheme } from "next-themes"
-import { ChevronDown, Facebook, Headphones, Instagram, Menu, Moon, Play, Sun, Youtube } from "lucide-react"
+import { ChevronDown, Headphones, Menu, Moon, Play, Sun, Youtube } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { showAudioPlayer } from "@/lib/audio-player-utils"
 import { SiteSearch } from "@/components/site-search"
+import { SOCIAL_LINKS } from "@/lib/site-data"
+import { SocialBrandIcon } from "@/components/social-brand-icon"
 
 const navigationSections = [
   { label: "Home", links: [{ href: "/", label: "Home" }] },
@@ -123,33 +125,19 @@ export function Navigation() {
               <div className="flex items-center justify-between rounded-xl border border-border bg-background px-4 py-2.5">
                 <span className="text-xs font-semibold text-muted-foreground">Follow Us</span>
                 <div className="flex items-center gap-2">
-                  <a
-                    href="https://facebook.com/radionyrausa"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Radio Nyra on Facebook"
-                    className="flex h-8 w-8 items-center justify-center rounded-full border border-border text-[#1877F2] transition-colors hover:bg-[#1877F2] hover:text-white"
-                  >
-                    <Facebook className="h-4 w-4 fill-current" />
-                  </a>
-                  <a
-                    href="https://instagram.com/radionyrausa"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Radio Nyra on Instagram"
-                    className="flex h-8 w-8 items-center justify-center rounded-full border border-border text-pink-500 transition-colors hover:bg-gradient-to-tr hover:from-amber-500 hover:via-pink-500 hover:to-purple-600 hover:text-white"
-                  >
-                    <Instagram className="h-4 w-4" />
-                  </a>
-                  <a
-                    href="https://youtube.com/@radionyrausa"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Radio Nyra on YouTube"
-                    className="flex h-8 w-8 items-center justify-center rounded-full border border-border text-[#FF0000] transition-colors hover:bg-[#FF0000] hover:text-white"
-                  >
-                    <Youtube className="h-4 w-4 fill-current" />
-                  </a>
+                  {SOCIAL_LINKS.map((social) => (
+                    <a
+                      key={social.id}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Follow Radio Nyra USA on ${social.label}`}
+                      title={`Follow Radio Nyra USA on ${social.label}`}
+                      className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-background transition-all duration-200 hover:-translate-y-0.5 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      <SocialBrandIcon platform={social.id} className="h-[18px] w-[18px]" />
+                    </a>
+                  ))}
                 </div>
               </div>
             </div>
@@ -190,27 +178,20 @@ export function Navigation() {
         </nav>
 
         <div className="ml-auto flex shrink-0 items-center gap-1.5 xl:ml-5">
-          <div className="hidden lg:flex items-center gap-1 mr-1">
-            <a
-              href="https://facebook.com/radionyrausa"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Radio Nyra on Facebook"
-              title="Radio Nyra on Facebook"
-              className="flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-[#1877F2]"
-            >
-              <Facebook className="h-4 w-4 fill-current" />
-            </a>
-            <a
-              href="https://instagram.com/radionyrausa"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Radio Nyra on Instagram"
-              title="Radio Nyra on Instagram"
-              className="flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-pink-500"
-            >
-              <Instagram className="h-4 w-4" />
-            </a>
+          <div className="hidden lg:flex items-center gap-0.5 mr-1">
+            {SOCIAL_LINKS.map((social) => (
+              <a
+                key={social.id}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Follow Radio Nyra USA on ${social.label}`}
+                title={`Follow Radio Nyra USA on ${social.label}`}
+                className="flex h-8 w-8 items-center justify-center rounded-full transition-all duration-200 hover:-translate-y-0.5 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <SocialBrandIcon platform={social.id} className="h-[18px] w-[18px]" />
+              </a>
+            ))}
           </div>
           <div className="hidden md:block"><SiteSearch /></div>
           <div className="hidden lg:block"><ThemeToggle /></div>

@@ -59,7 +59,7 @@ export function HeroBannerSlider() {
 
     const handleYouTubeSubscribeClick = () => {
         trackYouTubeSubscribe("Hero Banner CTA");
-        window.open("https://youtube.com/c/RadioNyraUSA?sub_confirmation=1", "_blank");
+        window.open("https://www.youtube.com/@RadioNyraUSA?sub_confirmation=1", "_blank");
     };
 
     const currentSlide = SLIDES[currentIndex];

@@ -32,8 +32,8 @@ export function HomeView() {
           <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
             <article className="overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
               <div className="grid sm:grid-cols-[.9fr_1.1fr]">
-                <div className="relative min-h-64 bg-muted sm:min-h-80">
-                  <img src={event.image} alt={event.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                <div className="relative h-[22rem] bg-black sm:h-auto sm:min-h-80">
+                  <img src={event.image} alt={event.title} loading="lazy" className="absolute inset-0 h-full w-full object-contain" />
                   <span className="absolute left-4 top-4 rounded-full bg-primary px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-widest text-white">Radio Nyra event</span>
                 </div>
                 <div className="flex flex-col justify-center p-6 sm:p-8">

@@ -111,15 +111,16 @@ export default function EventsPage() {
                         ) : (
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                             {upcomingEvents.map((ev: any, i) => {
+                                const isFlyer = ev.imageAspect === "flyer"
                                 const EventCard = (
                                     <div className="group bg-card border border-border overflow-hidden hover:border-primary transition-colors h-full">
                                         {ev.image && (
-                                            <div className={`relative bg-muted overflow-hidden ${ev.imageAspect === "landscape" ? "aspect-[16/10]" : ev.imageAspect === "flyer" ? "aspect-[9/20]" : "aspect-[4/5]"}`}>
+                                            <div className={`relative overflow-hidden ${isFlyer ? "flex h-[22rem] items-center justify-center bg-black sm:h-[26rem]" : `bg-muted ${ev.imageAspect === "landscape" ? "aspect-[16/10]" : "aspect-[4/5]"}`}`}>
                                                 <img
                                                     src={ev.image}
                                                     alt={`${ev.title} flyer`}
                                                     loading="lazy"
-                                                    className="w-full h-full object-contain bg-black transition-transform duration-500 group-hover:scale-105"
+                                                    className={`h-full w-full bg-black object-contain ${isFlyer ? "" : "transition-transform duration-500 group-hover:scale-105"}`}
                                                     onError={(e) => {
                                                         const target = e.target as HTMLImageElement;
                                                         target.style.display = 'none';

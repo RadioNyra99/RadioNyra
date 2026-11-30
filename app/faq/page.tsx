@@ -62,7 +62,7 @@ const faqCategories = [
     icon: Music,
     items: [
       { q: "What is the schedule for the Hindi broadcast?", a: "Our Hindi channel (99.9 FM HD4 in Raleigh-Durham and digital stream worldwide) broadcasts Bollywood hits, news, and talk shows 24/7." },
-      { q: "Who hosts the morning drive show on the Hindi station?", a: "Our popular morning show 'Hello Vaishnavi' is hosted by Vaishnavi Palleda, airing weekdays from 9:00 AM to 12:00 PM EST." },
+      { q: "When does 'Hello Vaishnavi' air?", a: "'Hello Vaishnavi' is hosted by Vaishnavi Palleda and airs every Thursday from 5:00 PM to 7:00 PM ET on Radio Nyra Raleigh-Durham." },
       { q: "What is 'Geet Bazaar'?", a: "Geet Bazaar is our longest-running weekend show hosted by Dr. Taj and Dr. Caldwell, featuring golden retro hits, ghazals, and historical music trivia. It airs Sundays from 10:00 AM–12:00 PM and 10:00 PM–12:00 AM ET." },
       { q: "What is the show 'Zara Muskurao'?", a: "Zara Muskurao is a midday wellness and lifestyle show hosted by Aayushii Rode, airing weekdays from 12:00 PM to 3:00 PM EST." },
       { q: "Does the Hindi station play new Bollywood songs?", a: "Yes! We play all the latest Bollywood movie tracks, pop releases, and trending Indian music hits throughout the day." },

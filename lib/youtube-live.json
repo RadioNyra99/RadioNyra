@@ -1,7 +1,25 @@
 {
-  "generatedAt": "2026-11-29T23:31:15.802Z",
+  "generatedAt": "2026-11-30T05:10:11.738Z",
   "source": "https://www.youtube.com/feeds/videos.xml?channel_id=UC9VgB6gNRgANFfv6LGZuAlw",
   "videos": [
+    {
+      "id": "psuf8c4KwaM",
+      "title": "Gift of Vision: Murali Krishnamurthy on Sankara Eye Foundation's Mission | Hello Vaishnavi",
+      "description": "How do you give the gift of sight to millions of people who can't afford it? On this episode of the Radio Nyra Hello Vaishnavi Podcast, host Vaishnavi Palleda sits down with Murali Krishnamurthy, Founder and Executive Chairman of Sankara Eye Foundation, USA.\n\nMurali shares how the foundation began in 1998 in the San Francisco Bay Area, how it grew into a network of eye hospitals across India, and ",
+      "thumbnail": "https://i1.ytimg.com/vi/psuf8c4KwaM/hqdefault.jpg",
+      "thumbnailHigh": "https://i.ytimg.com/vi/psuf8c4KwaM/hqdefault.jpg",
+      "publishedAt": "2026-11-30T02:10:50.000Z",
+      "channelTitle": "Radio Nyra USA",
+      "duration": "",
+      "viewCount": "9 views",
+      "viewCountNum": 9,
+      "likeCount": "1",
+      "isShort": false,
+      "isLive": false,
+      "youtubeUrl": "https://www.youtube.com/watch?v=psuf8c4KwaM",
+      "embedUrl": "https://www.youtube.com/embed/psuf8c4KwaM",
+      "tags": []
+    },
     {
       "id": "nDV59Rxa47s",
       "title": "Guest Rishi Oza with Vaishnavi Palleda on Hello Vaishnavi Podcast series.",
@@ -11,8 +29,8 @@
       "publishedAt": "2026-11-28T20:27:06.000Z",
       "channelTitle": "Radio Nyra USA",
       "duration": "",
-      "viewCount": "3 views",
-      "viewCountNum": 3,
+      "viewCount": "4 views",
+      "viewCountNum": 4,
       "likeCount": "0",
       "isShort": false,
       "isLive": false,
@@ -173,8 +191,8 @@
       "publishedAt": "2026-11-18T19:11:18.000Z",
       "channelTitle": "Radio Nyra USA",
       "duration": "23:15",
-      "viewCount": "2.7K views",
-      "viewCountNum": 2652,
+      "viewCount": "2.9K views",
+      "viewCountNum": 2871,
       "likeCount": "0",
       "isShort": false,
       "isLive": false,
@@ -252,24 +270,6 @@
       "isLive": false,
       "youtubeUrl": "https://www.youtube.com/watch?v=XUOaqbTAGjY",
       "embedUrl": "https://www.youtube.com/embed/XUOaqbTAGjY",
-      "tags": []
-    },
-    {
-      "id": "d2Jxeqqk4fY",
-      "title": "Green Card Delays & H-4 EAD: Why Are Spouses Being Kept From Working? | Radio Nyra #Shorts",
-      "description": "",
-      "thumbnail": "https://i1.ytimg.com/vi/d2Jxeqqk4fY/hqdefault.jpg",
-      "thumbnailHigh": "https://i.ytimg.com/vi/d2Jxeqqk4fY/hqdefault.jpg",
-      "publishedAt": "2026-11-14T11:29:12.000Z",
-      "channelTitle": "Radio Nyra USA",
-      "duration": "00:36",
-      "viewCount": "5 views",
-      "viewCountNum": 5,
-      "likeCount": "0",
-      "isShort": true,
-      "isLive": false,
-      "youtubeUrl": "https://www.youtube.com/watch?v=d2Jxeqqk4fY",
-      "embedUrl": "https://www.youtube.com/embed/d2Jxeqqk4fY",
       "tags": []
     }
   ]

@@ -33,7 +33,6 @@ export default function SchedulePage() {
                 alt={`${show.name} show artwork`}
                 loading="lazy"
                 className="h-24 w-24 shrink-0 rounded-xl object-cover sm:h-28 sm:w-28"
-                onError={(event) => { event.currentTarget.src = "/images/radio-nyra-logo.jpg" }}
               />
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center justify-between gap-3">

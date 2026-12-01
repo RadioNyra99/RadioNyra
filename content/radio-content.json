@@ -101,6 +101,19 @@
       "image": "/images/hosts/Aaj Ki Shaam-jyoti kae naam.webp"
     },
     {
+      "slug": "both-and-beyond",
+      "name": "Both & Beyond",
+      "language": "Hindi",
+      "station": "HD4",
+      "days": ["Monday"],
+      "schedule": "Mondays, 4:00–5:00 PM ET",
+      "startMinute": 960,
+      "endMinute": 1020,
+      "host": "Aarna & Aarini",
+      "description": "A Hindi show hosted by Aarna and Aarini.",
+      "image": "/images/hosts/both-and-beyond.png"
+    },
+    {
       "slug": "nirvana-nights",
       "name": "Nirvana Nights",
       "language": "Hindi",

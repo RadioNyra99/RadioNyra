@@ -2,9 +2,8 @@
 
 import React, { useState, useRef } from "react"
 import Link from "next/link"
-import { Radio, Play, Clock, ChevronRight, Headphones, ChevronLeft, ArrowRight } from "lucide-react"
+import { Radio, ChevronRight, Headphones, ChevronLeft, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
 import { useAudio } from "@/components/audio-context"
 import { STATIONS } from "@/lib/stations"
 
@@ -17,7 +16,6 @@ interface ShowItem {
   language: "hindi" | "telugu"
   stationLabel: string
   time: string
-  tag: string
   description: string
 }
 
@@ -32,7 +30,6 @@ const ALL_SHOWS: ShowItem[] = [
     language: "hindi",
     stationLabel: "99.9 FM-HD4",
     time: "Mon - Sat 7:00 AM – 10:00 AM EST",
-    tag: "Morning Show",
     description: "Your daily companion with high-octane Bollywood hits, community updates, cheerful banter, and feel-good music vibes.",
   },
   {
@@ -44,7 +41,6 @@ const ALL_SHOWS: ShowItem[] = [
     language: "hindi",
     stationLabel: "99.9 FM-HD4",
     time: "Weekdays 10:00 AM – 1:00 PM EST",
-    tag: "Midday Melodies",
     description: "Your daily soundtrack for the workday with current chartbusters, lifestyle conversations, and Triangle community highlights.",
   },
   {
@@ -56,7 +52,6 @@ const ALL_SHOWS: ShowItem[] = [
     language: "hindi",
     stationLabel: "99.9 FM-HD4",
     time: "Daily 1:00 PM – 3:00 PM EST",
-    tag: "Romantic Classics",
     description: "An afternoon escape through timeless romantic tracks, soulful acoustic melodies, and cinema nostalgia.",
   },
   {
@@ -68,7 +63,6 @@ const ALL_SHOWS: ShowItem[] = [
     language: "hindi",
     stationLabel: "99.9 FM-HD4",
     time: "Wednesdays 5:00 PM – 7:00 PM ET",
-    tag: "Humor & Trends",
     description: "Witty commentary, viral diaspora trends, quirky humor, and lively listener call-ins on current affairs.",
   },
   {
@@ -80,7 +74,6 @@ const ALL_SHOWS: ShowItem[] = [
     language: "hindi",
     stationLabel: "99.9 FM-HD4",
     time: "Tuesdays 3:00 PM – 5:00 PM EST",
-    tag: "Soulful Melodies",
     description: "Dil Se... Har Sur Aapke Naam: join Prachi on Sunn Zarra for soulful melodies, musical nostalgia, and heartfelt conversations.",
   },
   {
@@ -92,7 +85,6 @@ const ALL_SHOWS: ShowItem[] = [
     language: "hindi",
     stationLabel: "99.9 FM-HD4",
     time: "Saturdays 12:00 PM – 2:00 PM ET",
-    tag: "Evening Commute",
     description: "An evening drive-time show featuring Chai Pe Charcha, business leader spotlights, and music.",
   },
   {
@@ -104,7 +96,6 @@ const ALL_SHOWS: ShowItem[] = [
     language: "hindi",
     stationLabel: "99.9 FM-HD4",
     time: "Thursdays 5:00 PM – 7:00 PM EST",
-    tag: "Celebrity & Culture",
     description: "Candid conversations with Indian cultural leaders, immigration specialists, health gurus, and exclusive celebrity interviews.",
   },
   {
@@ -116,8 +107,18 @@ const ALL_SHOWS: ShowItem[] = [
     language: "hindi",
     stationLabel: "99.9 FM-HD4",
     time: "Fridays 5:00 PM – 7:00 PM ET",
-    tag: "Weekend Melodies",
     description: "Unwind after a busy week with soulful melodies, local events, and heartwarming stories.",
+  },
+  {
+    id: "show-both-and-beyond",
+    name: "Both & Beyond",
+    host: "Aarna & Aarini",
+    image: "/images/hosts/both-and-beyond.png",
+    stationId: STATIONS.Hindi.id,
+    language: "hindi",
+    stationLabel: "99.9 FM-HD4",
+    time: "Mondays 4:00 PM – 5:00 PM ET",
+    description: "A Hindi show hosted by Aarna and Aarini.",
   },
   {
     id: "show-nirvana-nights",
@@ -128,7 +129,6 @@ const ALL_SHOWS: ShowItem[] = [
     language: "hindi",
     stationLabel: "99.9 FM-HD4",
     time: "Daily 7:00 PM – 10:00 PM EST",
-    tag: "Late Night Chill",
     description: "Late-night unwind with soulful acoustic notes, timeless Bollywood classics, and unplugged melodies.",
   },
   {
@@ -140,7 +140,6 @@ const ALL_SHOWS: ShowItem[] = [
     language: "hindi",
     stationLabel: "99.9 FM-HD4",
     time: "Sundays 10:00 AM – 12:00 PM & 10:00 PM – 12:00 AM ET",
-    tag: "Golden Classics",
     description: "A long-running weekend favorite featuring nostalgic songs, ghazals, classic film music, and rich musical context.",
   },
   {
@@ -152,7 +151,6 @@ const ALL_SHOWS: ShowItem[] = [
     language: "telugu",
     stationLabel: "99.9 FM-HD3 Telugu",
     time: "Mornings 7:00 AM – 10:00 AM EST",
-    tag: "Tollywood Melodies",
     description: "Wake up with the best Telugu melodies, Telugu diaspora news, family chit-chat, and positive energy on HD3.",
   },
   {
@@ -164,7 +162,6 @@ const ALL_SHOWS: ShowItem[] = [
     language: "telugu",
     stationLabel: "99.9 FM-HD3 Telugu",
     time: "Daily Bulletins",
-    tag: "Daily News & Politics",
     description: "Daily Telugu news bulletin on 99.9 FM-HD3 covering national politics, Andhra Pradesh & Telangana headlines.",
   },
 ]
@@ -293,48 +290,6 @@ export function PopularShowsSection() {
                           target.src = "/images/radio-nyra-logo.jpg"
                         }}
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
-
-                      {/* Language Badge */}
-                      <div className="absolute top-2.5 left-2.5">
-                        <Badge
-                          className={`text-[8px] font-black uppercase tracking-wider px-1.5 py-0.5 border-none shadow-md ${
-                            show.language === "hindi"
-                              ? "bg-red-600/90 text-white"
-                              : "bg-amber-500/90 text-zinc-950 font-extrabold"
-                          }`}
-                        >
-                          {show.language === "hindi" ? "Hindi HD4" : "Telugu HD3"}
-                        </Badge>
-                      </div>
-
-                      {/* Genre Tag */}
-                      <div className="absolute top-2.5 right-2.5">
-                        <span className="bg-black/70 backdrop-blur-sm text-zinc-300 text-[8px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full border border-white/10">
-                          {show.tag}
-                        </span>
-                      </div>
-
-                      {/* Quick Audio Play Button on Hover */}
-                      <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40 backdrop-blur-xs">
-                        <button
-                          onClick={() => playStation(show.stationId)}
-                          className="w-11 h-11 rounded-full bg-primary hover:bg-primary/90 text-white flex items-center justify-center shadow-xl transition-transform hover:scale-110 cursor-pointer"
-                          title={`Listen to ${show.name}`}
-                        >
-                          {isThisStationPlaying ? (
-                            <Headphones className="w-5 h-5 animate-pulse" />
-                          ) : (
-                            <Play className="w-5 h-5 fill-current ml-0.5" />
-                          )}
-                        </button>
-                      </div>
-
-                      {/* Timeslot Banner */}
-                      <div className="absolute bottom-2 left-2.5 right-2.5 flex items-center gap-1.5 text-zinc-300 text-[10px] font-semibold">
-                        <Clock className="w-3 h-3 text-amber-400 shrink-0" />
-                        <span className="truncate">{show.time}</span>
-                      </div>
                     </div>
 
                     {/* Show Details */}
@@ -345,6 +300,7 @@ export function PopularShowsSection() {
                       <p className="text-[10px] sm:text-[11px] font-bold text-amber-400 mt-0.5 uppercase tracking-wider truncate">
                         Hosted by {show.host}
                       </p>
+                      <p className="text-[10px] text-zinc-400 mt-1 truncate">{show.time}</p>
                     </div>
                   </div>
 

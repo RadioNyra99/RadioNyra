@@ -154,6 +154,17 @@ const ALL_SHOWS: ShowItem[] = [
     description: "Wake up with the best Telugu melodies, Telugu diaspora news, family chit-chat, and positive energy on HD3.",
   },
   {
+    id: "show-sardaga-with-shilpika",
+    name: "Sardaga with Shilpika",
+    host: "Shilpika",
+    image: "/images/hosts/sardaga-with-shilpika.webp",
+    stationId: STATIONS.Telugu.id,
+    language: "telugu",
+    stationLabel: "99.9 FM-HD3 Telugu",
+    time: "Mon, Wed, Fri & Sat 12:00 PM – 3:00 PM ET",
+    description: "A Telugu radio show with fun, music, and more.",
+  },
+  {
     id: "show-rtv-news",
     name: "RTV Telugu Daily News",
     host: "RTV News Team",

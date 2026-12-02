@@ -169,6 +169,19 @@
       "image": "/images/hosts/chinna-mata.webp"
     },
     {
+      "slug": "sardaga-with-shilpika",
+      "name": "Sardaga with Shilpika",
+      "language": "Telugu",
+      "station": "HD3",
+      "days": ["Monday", "Wednesday", "Friday", "Saturday"],
+      "schedule": "Mon, Wed, Fri & Sat, 12:00 PM–3:00 PM ET",
+      "startMinute": 720,
+      "endMinute": 900,
+      "host": "Shilpika",
+      "description": "A Telugu radio show hosted by Shilpika, with fun, music, and more.",
+      "image": "/images/hosts/sardaga-with-shilpika.webp"
+    },
+    {
       "slug": "rtv-telugu-daily-news",
       "name": "RTV Telugu Daily News",
       "language": "Telugu",
@@ -203,6 +216,7 @@
     { "name": "Van Bhandari", "show": "Dil Se Desi With Van", "bio": "Connects the community through stories, music, and conversation.", "image": "/images/hosts/dil-se-desi.jpeg" },
     { "name": "Dr. Taj and Dr. Caldwell", "show": "Geet Bazaar", "bio": "Share golden classics and memorable music on Sundays.", "image": "/images/hosts/geet-bazaar.webp" },
     { "name": "Priya", "show": "Chinna Mata", "bio": "Hosts Telugu mornings with Tollywood melodies and diaspora news.", "image": "/images/hosts/chinna-mata.webp" },
+    { "name": "Shilpika", "show": "Sardaga with Shilpika", "bio": "Hosts a Telugu radio show featuring fun, music, and more.", "image": "/images/hosts/sardaga-with-shilpika.webp" },
     { "name": "Steve Rao", "show": "Leaders & Legends", "bio": "Interviews leaders, artists, and personalities for Radio Nyra’s video podcast.", "image": "", "imagePlaceholder": "[PLACEHOLDER: add approved Steve Rao host photo]" }
   ],
   "videos": [

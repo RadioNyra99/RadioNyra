@@ -15,6 +15,7 @@ import { STATIONS } from "@/lib/stations"
 const filters: RadioLanguageFilter[] = ["All", "Hindi", "Telugu"]
 const programs = RADIO_SHOWS.filter((show): show is RadioShow & { language: "Hindi" | "Telugu" } => show.language === "Hindi" || show.language === "Telugu")
 const featuredTimes = [
+  { slug: "sardaga-with-shilpika", day: "Mon · Wed · Fri · Sat", time: "12:00–3:00 PM ET" },
   { slug: "idhar-udhar-ki-baatein", day: "Wednesday", time: "5:00–7:00 PM ET" },
   { slug: "aaj-ki-shaam", day: "Friday", time: "5:00–7:00 PM ET" },
   { slug: "dil-se-desi-with-van", day: "Saturday", time: "12:00–2:00 PM ET" },

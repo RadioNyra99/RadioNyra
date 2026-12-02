@@ -40,7 +40,7 @@ export default function SchedulePage() {
                     <Radio className="h-3.5 w-3.5" aria-hidden="true" /> {show.language} · {show.station}
                   </span>
                   <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
-                    <Clock3 className="h-3.5 w-3.5" aria-hidden="true" /> {show.schedule} ET
+                    <Clock3 className="h-3.5 w-3.5" aria-hidden="true" /> {show.schedule.replace(/(?:\s+ET)+$/i, "")} ET
                   </span>
                 </div>
                 <h2 className="mt-4 text-xl font-extrabold tracking-tight">{show.name}</h2>

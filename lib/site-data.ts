@@ -38,6 +38,11 @@ export const SOCIAL_LINKS = [
   { id: "whatsapp", label: "WhatsApp", href: CONTACT_INFO.whatsappHref },
 ] as const
 
+export const PODCAST_LINKS = [
+  { label: "Leaders & Legends", href: "https://open.spotify.com/show/6RB3auN2JuhCIrQohROU4N" },
+  { label: "RadioNyra Originals", href: "https://open.spotify.com/show/4XdGtrhNMlYmt9GLu47X8r" },
+] as const
+
 export type SocialPlatform = (typeof SOCIAL_LINKS)[number]["id"]
 
 export const ADDITIONAL_SOCIAL_LINKS = [

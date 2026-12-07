@@ -1,9 +1,9 @@
 import Link from "next/link"
 import { Headphones, Megaphone } from "lucide-react"
-import { ADDITIONAL_SOCIAL_LINKS, SOCIAL_LINKS } from "@/lib/site-data"
+import { ADDITIONAL_SOCIAL_LINKS, PODCAST_LINKS, SOCIAL_LINKS } from "@/lib/site-data"
 import { RADIO_CONTENT, RADIO_FREQUENCIES } from "@/lib/radio-content"
 import { NewsletterSection } from "@/components/newsletter-section"
-import { SocialBrandIcon } from "@/components/social-brand-icon"
+import { SocialBrandIcon, SpotifyBrandIcon } from "@/components/social-brand-icon"
 
 const quickLinks = [
   { label: "Shows & Schedule", href: "/shows" },
@@ -36,7 +36,7 @@ export function Footer() {
               <span><span className="block text-xl font-black tracking-tight">Radio Nyra</span><span className="mt-1 block text-[9px] font-extrabold uppercase tracking-[.16em] text-white/45">Community Media Network USA</span></span>
             </Link>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-white/60">Hindi and Telugu community radio, podcasts, news, and stories from Raleigh–Durham, North Carolina.</p>
-            <div className="mt-5 flex flex-wrap gap-3" role="group" aria-label="Follow Radio Nyra USA">
+            <div className="mt-5 flex flex-wrap gap-3" role="group" aria-label="Follow and listen to Radio Nyra">
               {SOCIAL_LINKS.map((social) => (
                 <a
                   key={social.id}
@@ -48,6 +48,19 @@ export function Footer() {
                   className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/35 hover:bg-white/10 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b1631]"
                 >
                   <SocialBrandIcon platform={social.id} className="h-6 w-6" />
+                </a>
+              ))}
+              {PODCAST_LINKS.map((podcast) => (
+                <a
+                  key={podcast.label}
+                  href={podcast.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Listen to ${podcast.label} on Spotify`}
+                  title={`Listen to ${podcast.label} on Spotify`}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/35 hover:bg-white/10 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b1631]"
+                >
+                  <SpotifyBrandIcon className="h-6 w-6" />
                 </a>
               ))}
               {ADDITIONAL_SOCIAL_LINKS.map((social) => (

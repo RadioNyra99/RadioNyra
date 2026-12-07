@@ -248,14 +248,14 @@
     { "value": "8+", "label": "marketing channels across media" }
   ],
   "youtubeStats": [
-    { "value": "1.15K", "label": "subscribers" },
-    { "value": "325", "label": "videos" },
-    { "value": "203,824", "label": "views" }
+    { "value": "1.22k", "label": "subscribers" },
+    { "value": "328", "label": "videos" },
+    { "value": "207,832", "label": "views" }
   ],
   "youtubeChannelInfo": {
     "handle": "@RadioNyraUSA",
     "country": "United States",
-    "joined": "February 17, 2021"
+    "joined": "17 Feb 2021"
   },
   "partners": ["Apna Bazar", "Spices Hut", "Sangam Mart", "Bombay Central", "Autopark Honda", "BMW of Raleigh", "Brown Immigration Law", "Khanna and Sons Jewelers", "Raj Jewels", "Tanishq USA", "UNC Health", "Allstate", "Publix", "Mercedes-Benz", "ZEE5", "Major League Cricket", "and others"],
   "partnerLogos": [

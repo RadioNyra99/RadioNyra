@@ -12,9 +12,9 @@ import type { YouTubeVideoItem } from "@/lib/youtube-service";
 import { YOUTUBE_STATS } from "@/lib/radio-content";
 
 const defaultChannelStats = {
-    subscriberCount: YOUTUBE_STATS.find((stat) => stat.label === "subscribers")?.value ?? "1.15K",
-    viewCount: YOUTUBE_STATS.find((stat) => stat.label === "views")?.value ?? "203,824",
-    videoCount: YOUTUBE_STATS.find((stat) => stat.label === "videos")?.value ?? "325",
+    subscriberCount: YOUTUBE_STATS.find((stat) => stat.label === "subscribers")?.value ?? "1.22k",
+    viewCount: YOUTUBE_STATS.find((stat) => stat.label === "views")?.value ?? "207,832",
+    videoCount: YOUTUBE_STATS.find((stat) => stat.label === "videos")?.value ?? "328",
 };
 
 interface UseYouTubeResult {

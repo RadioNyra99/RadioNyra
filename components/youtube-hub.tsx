@@ -76,7 +76,10 @@ export function YouTubeHub() {
                                     Catch up on high-definition interviews, trending shorts, kids storytime, and Indian Subcontinent community events.
                                 </p>
                                 <p className="mt-2 text-xs font-bold uppercase tracking-wider text-zinc-400">
-                                    {YOUTUBE_CHANNEL_INFO.country} · Joined {YOUTUBE_CHANNEL_INFO.joined}
+                                    <a href={OFFICIAL_YOUTUBE_CHANNEL.channelUrl} target="_blank" rel="noopener noreferrer" className="text-white hover:text-red-300 hover:underline">
+                                        {YOUTUBE_CHANNEL_INFO.handle}
+                                    </a>
+                                    <span> · {YOUTUBE_CHANNEL_INFO.country} · Joined {YOUTUBE_CHANNEL_INFO.joined}</span>
                                 </p>
                             </div>
                         </div>

@@ -48,7 +48,7 @@ export interface YouTubeChannelStats {
 export const OFFICIAL_YOUTUBE_CHANNEL: YouTubeChannelStats = {
     channelId: "UC9VgB6gNRgANFfv6LGZuAlw",
     handle: "@RadioNyraUSA",
-    channelUrl: "https://www.youtube.com/channel/UC9VgB6gNRgANFfv6LGZuAlw",
+    channelUrl: "https://www.youtube.com/@RadioNyraUSA",
     subscribeUrl: "https://www.youtube.com/channel/UC9VgB6gNRgANFfv6LGZuAlw?sub_confirmation=1",
     subscriberCount: "Unavailable",
     subscriberCountNum: 0,

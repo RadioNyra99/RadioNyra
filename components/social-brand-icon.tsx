@@ -68,3 +68,14 @@ export function SocialBrandIcon({
       )
   }
 }
+
+export function SpotifyBrandIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" focusable="false">
+      <circle cx="12" cy="12" r="11" fill="#1ED760" />
+      <path d="M5.25 9.15c4.55-1.34 9.6-.88 13.35 1.34" fill="none" stroke="#101010" strokeWidth="1.65" strokeLinecap="round" />
+      <path d="M6.25 12.05c3.75-1.05 8.05-.64 11.05 1.2" fill="none" stroke="#101010" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M7.15 14.85c2.95-.75 6.25-.38 8.6 1.05" fill="none" stroke="#101010" strokeWidth="1.4" strokeLinecap="round" />
+    </svg>
+  )
+}

@@ -127,7 +127,7 @@ export default function ContactPage() {
             <div className="text-center sm:text-left"><p className="text-sm font-bold">Follow Radio Nyra</p><p className="mt-1 text-xs text-muted-foreground">Keep up with shows, stories, and community events.</p></div>
             <div className="flex flex-wrap justify-center gap-2">
               {SOCIAL_LINKS.map((social) => (
-                <a key={social.id} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={`Follow Radio Nyra USA on ${social.label}`} title={`Follow Radio Nyra USA on ${social.label}`} className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                <a key={social.id} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.id === "spotify" ? "Listen to Radio Nyra podcasts on Spotify" : `Follow Radio Nyra USA on ${social.label}`} title={social.id === "spotify" ? "Listen to Radio Nyra podcasts on Spotify" : `Follow Radio Nyra USA on ${social.label}`} className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                   <SocialBrandIcon platform={social.id} className="h-6 w-6" />
                 </a>
               ))}

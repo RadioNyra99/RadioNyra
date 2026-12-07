@@ -131,8 +131,8 @@ export function Navigation() {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`Follow Radio Nyra USA on ${social.label}`}
-                      title={`Follow Radio Nyra USA on ${social.label}`}
+                      aria-label={social.id === "spotify" ? "Listen to Radio Nyra podcasts on Spotify" : `Follow Radio Nyra USA on ${social.label}`}
+                      title={social.id === "spotify" ? "Listen to Radio Nyra podcasts on Spotify" : `Follow Radio Nyra USA on ${social.label}`}
                       className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-background transition-all duration-200 hover:-translate-y-0.5 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <SocialBrandIcon platform={social.id} className="h-[18px] w-[18px]" />
@@ -185,8 +185,8 @@ export function Navigation() {
                 href={social.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Follow Radio Nyra USA on ${social.label}`}
-                title={`Follow Radio Nyra USA on ${social.label}`}
+                aria-label={social.id === "spotify" ? "Listen to Radio Nyra podcasts on Spotify" : `Follow Radio Nyra USA on ${social.label}`}
+                title={social.id === "spotify" ? "Listen to Radio Nyra podcasts on Spotify" : `Follow Radio Nyra USA on ${social.label}`}
                 className="flex h-8 w-8 items-center justify-center rounded-full transition-all duration-200 hover:-translate-y-0.5 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <SocialBrandIcon platform={social.id} className="h-[18px] w-[18px]" />

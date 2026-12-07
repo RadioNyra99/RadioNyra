@@ -33,6 +33,7 @@ export const SOCIAL_LINKS = [
   { id: "instagram", label: "Instagram", href: "https://www.instagram.com/radionyrausa" },
   { id: "facebook", label: "Facebook", href: "https://www.facebook.com/radionyrausa" },
   { id: "youtube", label: "YouTube", href: "https://www.youtube.com/@RadioNyraUSA" },
+  { id: "spotify", label: "Spotify", href: "/podcasts" },
   { id: "tiktok", label: "TikTok", href: "https://www.tiktok.com/@radionyrausa" },
   { id: "x", label: "X", href: "https://x.com/Radionyrausa" },
   { id: "whatsapp", label: "WhatsApp", href: CONTACT_INFO.whatsappHref },

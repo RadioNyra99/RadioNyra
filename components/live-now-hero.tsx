@@ -245,8 +245,8 @@ export function LiveNowHero() {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`Follow Radio Nyra USA on ${social.label}`}
-                    title={`Follow Radio Nyra USA on ${social.label}`}
+                    aria-label={social.id === "spotify" ? "Listen to Radio Nyra podcasts on Spotify" : `Follow Radio Nyra USA on ${social.label}`}
+                    title={social.id === "spotify" ? "Listen to Radio Nyra podcasts on Spotify" : `Follow Radio Nyra USA on ${social.label}`}
                     className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/35 hover:bg-white/10 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-300"
                   >
                     <SocialBrandIcon platform={social.id} className="h-5 w-5" />

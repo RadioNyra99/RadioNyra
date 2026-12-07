@@ -66,7 +66,7 @@ export function SocialHub() {
                         Connect With Radio Nyra Across Channels
                     </h1>
                     <p className="text-muted-foreground text-sm md:text-base font-medium mt-3">
-                        Stay connected with Radio Nyra on Instagram, Facebook, YouTube, TikTok, and X, along with LinkedIn, WhatsApp, and Telegram.
+                        Stay connected with Radio Nyra on Instagram, Facebook, YouTube, Spotify, TikTok, and X, along with LinkedIn, WhatsApp, and Telegram.
                     </p>
                 </div>
 
@@ -78,7 +78,7 @@ export function SocialHub() {
                             href={social.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            aria-label={`Follow Radio Nyra USA on ${social.label}`}
+                            aria-label={social.id === "spotify" ? "Listen to Radio Nyra podcasts on Spotify" : `Follow Radio Nyra USA on ${social.label}`}
                             className="group flex flex-col items-center justify-center rounded-2xl border border-border/80 bg-card p-5 text-foreground shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                         >
                             <SocialBrandIcon platform={social.id} className="mb-2 h-8 w-8 transition-transform group-hover:scale-110" />
@@ -88,6 +88,7 @@ export function SocialHub() {
                                     ? `${ytStats?.subscriberCount ?? YOUTUBE_STATS.find((stat) => stat.label === "subscribers")?.value ?? "Official Channel"} Subs`
                                     : social.id === "instagram" ? settings.instagram.handle
                                     : social.id === "facebook" ? "Radio Nyra USA"
+                                    : social.id === "spotify" ? "Podcast channels"
                                     : social.id === "tiktok" ? settings.tiktok.handle
                                     : social.id === "whatsapp" ? "Community chat"
                                     : settings.x.handle}

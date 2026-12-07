@@ -3,7 +3,7 @@ import { Headphones, Megaphone } from "lucide-react"
 import { ADDITIONAL_SOCIAL_LINKS, SOCIAL_LINKS } from "@/lib/site-data"
 import { RADIO_CONTENT, RADIO_FREQUENCIES } from "@/lib/radio-content"
 import { NewsletterSection } from "@/components/newsletter-section"
-import { SocialBrandIcon, SpotifyBrandIcon } from "@/components/social-brand-icon"
+import { SocialBrandIcon } from "@/components/social-brand-icon"
 
 const quickLinks = [
   { label: "Shows & Schedule", href: "/shows" },
@@ -43,21 +43,13 @@ export function Footer() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Follow Radio Nyra USA on ${social.label}`}
-                  title={`Follow Radio Nyra USA on ${social.label}`}
+                  aria-label={social.id === "spotify" ? "Listen to Radio Nyra podcasts on Spotify" : `Follow Radio Nyra USA on ${social.label}`}
+                  title={social.id === "spotify" ? "Listen to Radio Nyra podcasts on Spotify" : `Follow Radio Nyra USA on ${social.label}`}
                   className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/35 hover:bg-white/10 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b1631]"
                 >
                   <SocialBrandIcon platform={social.id} className="h-6 w-6" />
                 </a>
               ))}
-              <Link
-                  href="/podcasts"
-                  aria-label="Explore Radio Nyra podcasts on Spotify"
-                  title="Explore Radio Nyra podcasts on Spotify"
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/35 hover:bg-white/10 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b1631]"
-                >
-                  <SpotifyBrandIcon className="h-6 w-6" />
-              </Link>
               {ADDITIONAL_SOCIAL_LINKS.map((social) => (
                 <a
                   key={social.label}

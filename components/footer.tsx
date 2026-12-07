@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { Headphones, Megaphone } from "lucide-react"
-import { ADDITIONAL_SOCIAL_LINKS, PODCAST_LINKS, SOCIAL_LINKS } from "@/lib/site-data"
+import { ADDITIONAL_SOCIAL_LINKS, SOCIAL_LINKS } from "@/lib/site-data"
 import { RADIO_CONTENT, RADIO_FREQUENCIES } from "@/lib/radio-content"
 import { NewsletterSection } from "@/components/newsletter-section"
 import { SocialBrandIcon, SpotifyBrandIcon } from "@/components/social-brand-icon"
@@ -50,19 +50,14 @@ export function Footer() {
                   <SocialBrandIcon platform={social.id} className="h-6 w-6" />
                 </a>
               ))}
-              {PODCAST_LINKS.map((podcast) => (
-                <a
-                  key={podcast.label}
-                  href={podcast.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Listen to ${podcast.label} on Spotify`}
-                  title={`Listen to ${podcast.label} on Spotify`}
+              <Link
+                  href="/podcasts"
+                  aria-label="Explore Radio Nyra podcasts on Spotify"
+                  title="Explore Radio Nyra podcasts on Spotify"
                   className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/35 hover:bg-white/10 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b1631]"
                 >
                   <SpotifyBrandIcon className="h-6 w-6" />
-                </a>
-              ))}
+              </Link>
               {ADDITIONAL_SOCIAL_LINKS.map((social) => (
                 <a
                   key={social.label}

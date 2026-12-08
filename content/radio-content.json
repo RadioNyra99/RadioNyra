@@ -225,7 +225,27 @@
     { "id": "v4aHBeSlD6I", "title": "Health Beyond Borders | RadioNyra Podcast", "host": "Radio Nyra", "category": "Podcast" },
     { "id": "QU4SrKGGG0M", "title": "H-1B & Green Card Updates | Brown Immigration Law", "host": "Brown Immigration Law", "category": "Community & Information" }
   ],
-  "events": [],
+  "events": [
+    {
+      "title": "Double Dhamaka NYE 2027",
+      "date": "Thursday, December 31, 2026",
+      "time": "9:00 PM–1:00 AM",
+      "location": "Hooky Entertainment Cary",
+      "venue": "1140 Parkside Main Street, Cary, NC 27519",
+      "type": "Bollywood & Tollywood New Year's Eve Party",
+      "image": "/images/events/double-dhamaka-nye-2027.webp",
+      "imageAspect": "flyer",
+      "url": "https://www.eventbrite.com/e/double-dhamaka-nye-2027-bollywood-tollywood-new-years-eve-party-cary-tickets-2005552771327",
+      "startDate": "2026-12-31T21:00:00-05:00",
+      "endDate": "2027-01-01T01:00:00-05:00",
+      "organizer": "Radio Nyra USA",
+      "attendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "doors": "8:30 PM",
+      "offer": "Early Bird: Adults $50 · Kids $35 | Regular: Adults $55 · Kids $40 | Day-of: Adults $60 · Kids $45",
+      "description": "Family-friendly New Year's Eve party with four DJs across Bollywood and Tollywood dance floors, bowling, unlimited arcade games, a bicycle raffle, photo booth, VIP reserved seating, free parking, food for purchase, and a midnight champagne toast for guests 21+ (non-alcoholic drinks are available for younger guests). Guests under 18 must attend with a parent or legal guardian.",
+      "cta": "Buy tickets on Eventbrite"
+    }
+  ],
   "announcements": ["Diwali wishes from Team Radio Nyra."],
   "news": [
     {

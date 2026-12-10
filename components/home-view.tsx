@@ -8,6 +8,7 @@ import { FeaturedVideoGrid } from "@/components/featured-video-grid"
 import { AudienceReachSection, YoutubeAnalyticsSection } from "@/components/home-reach-sections"
 import { PartnersMarquee } from "@/components/partners-marquee"
 import { PopularShowsSection } from "@/components/popular-shows-section"
+import { SongRequestBanner } from "@/components/song-request-banner"
 import { getRecentYouTubeUploads } from "@/lib/content-discovery"
 import { PARTNERS } from "@/lib/partners"
 import { RADIO_CONTENT, RADIO_EVENTS } from "@/lib/radio-content"
@@ -27,33 +28,37 @@ export function HomeView() {
 
         <AudienceReachSection />
 
-        {/* Featured community event */}
-        {event && (
-          <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-            <article className="overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
-              <div className="grid sm:grid-cols-[.9fr_1.1fr]">
-                <div className="relative h-[22rem] bg-black sm:h-auto sm:min-h-80">
-                  <img src={event.image} alt={event.title} loading="lazy" className="absolute inset-0 h-full w-full object-contain" />
-                  <span className="absolute left-4 top-4 rounded-full bg-primary px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-widest text-white">Radio Nyra event</span>
+        {/* Song Request & Featured community event side by side */}
+        <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
+          <div className={`grid items-stretch gap-6 ${event ? "lg:grid-cols-2" : "mx-auto max-w-4xl"}`}>
+            <SongRequestBanner />
+
+            {event && (
+              <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
+                <div className="grid flex-1 sm:grid-cols-[.9fr_1.1fr]">
+                  <div className="relative h-[22rem] bg-black sm:h-auto sm:min-h-80">
+                    <img src={event.image} alt={event.title} loading="lazy" className="absolute inset-0 h-full w-full object-contain" />
+                    <span className="absolute left-4 top-4 rounded-full bg-primary px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-widest text-white">Radio Nyra event</span>
+                  </div>
+                  <div className="flex flex-col justify-center p-6 sm:p-7">
+                    <p className="text-[10px] font-extrabold uppercase tracking-[.18em] text-primary">Community calendar</p>
+                    <h2 className="mt-2 text-2xl font-black tracking-tight">{event.title}</h2>
+                    <p className="mt-3 flex items-start gap-2 text-xs text-muted-foreground sm:text-sm">
+                      <CalendarDays className="mt-0.5 h-4 w-4 shrink-0 text-primary" />{event.date} · {event.time} (doors {event.doors})
+                    </p>
+                    <p className="mt-2 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />{event.venue}, {event.location}
+                    </p>
+                    <p className="mt-4 text-sm font-extrabold text-foreground">{event.offer}</p>
+                    <a href={event.url} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex h-10 w-fit items-center gap-2 rounded-full bg-primary px-5 text-xs font-bold text-white transition-colors hover:bg-primary/90 sm:text-sm">
+                      Get tickets <ArrowRight className="h-4 w-4" />
+                    </a>
+                  </div>
                 </div>
-                <div className="flex flex-col justify-center p-6 sm:p-8">
-                  <p className="text-[10px] font-extrabold uppercase tracking-[.18em] text-primary">Community calendar</p>
-                  <h2 className="mt-2 text-2xl font-black tracking-tight sm:text-3xl">{event.title}</h2>
-                  <p className="mt-3 flex items-start gap-2 text-sm text-muted-foreground">
-                    <CalendarDays className="mt-0.5 h-4 w-4 shrink-0 text-primary" />{event.date} · {event.time} (doors {event.doors})
-                  </p>
-                  <p className="mt-2 flex items-start gap-2 text-sm leading-relaxed text-muted-foreground">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />{event.venue}, {event.location}
-                  </p>
-                  <p className="mt-4 font-extrabold text-foreground">{event.offer}</p>
-                  <a href={event.url} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex h-11 w-fit items-center gap-2 rounded-full bg-primary px-5 text-sm font-bold text-white transition-colors hover:bg-primary/90">
-                    Get tickets <ArrowRight className="h-4 w-4" />
-                  </a>
-                </div>
-              </div>
-            </article>
-          </section>
-        )}
+              </article>
+            )}
+          </div>
+        </section>
 
         <PopularShowsSection />
         <YoutubeAnalyticsSection />

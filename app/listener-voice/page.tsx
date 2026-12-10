@@ -33,6 +33,13 @@ export default function ListenerVoicePage() {
 
         <section className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-[.8fr_1.2fr]">
           <div className="space-y-4">
+            <div className="overflow-hidden rounded-2xl border border-border bg-[#0b1631] shadow-sm">
+              <img
+                src="/images/request-your-favorite-song.jpg"
+                alt="Request Your Favorite Song from 9 AM to 10 AM on Radio Nyra"
+                className="aspect-square w-full object-contain"
+              />
+            </div>
             {waysToJoin.map(({ icon: Icon, title, text }) => (
               <article key={title} className="flex gap-4 rounded-2xl border border-border bg-card p-5">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary"><Icon className="h-5 w-5" aria-hidden /></span>

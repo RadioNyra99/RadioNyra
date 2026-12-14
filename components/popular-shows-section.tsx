@@ -161,7 +161,7 @@ const ALL_SHOWS: ShowItem[] = [
     stationId: STATIONS.Telugu.id,
     language: "telugu",
     stationLabel: "99.9 FM-HD3 Telugu",
-    time: "Mon, Wed, Fri & Sat 12:00 PM – 3:00 PM ET",
+    time: "Wednesdays 12:00 PM – 3:00 PM ET",
     description: "A Telugu radio show with fun, music, and more.",
   },
   {

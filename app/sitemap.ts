@@ -1,7 +1,7 @@
 import { MetadataRoute } from "next"
 import { BLOG_POSTS } from "@/lib/blog-data"
 import { NC_CITIES } from "@/lib/nc-data"
-import { RTV_TELUGU_NEWS_EPISODES } from "@/lib/rtv-news-data"
+import { RTV_TELUGU_NEWS_EPISODES, getRtvEpisodeSlug } from "@/lib/rtv-news-data"
 import { SHOW_PROFILES } from "@/lib/content-discovery"
 
 export const dynamic = "force-static"
@@ -79,7 +79,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ]
 
   const cityRoutes = NC_CITIES.map((city) => `/north-carolina/${city.slug}`)
-  const newsRoutes = RTV_TELUGU_NEWS_EPISODES.map((episode) => `/rtv-news/${episode.date}`)
+  const newsRoutes = RTV_TELUGU_NEWS_EPISODES.map((episode) => `/rtv-news/${getRtvEpisodeSlug(episode)}`)
   const blogRoutes = BLOG_POSTS.map((post) => `/blog/${post.slug}`)
 
   return [...fixedRoutes, ...cityRoutes, ...newsRoutes, ...blogRoutes].map((route) => ({

@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button"
 import {
   RTV_TELUGU_NEWS_EPISODES,
   getRtvEpisodeByDate,
+  getRtvEpisodeSlug,
   getAllRtvDates,
   getAdjacentEpisodes,
   type RtvNewsEpisode,
@@ -93,10 +94,11 @@ export default async function RtvBulletinDetailPage({ params }: BulletinPageProp
     notFound()
   }
 
-  const { prev, next } = getAdjacentEpisodes(episode.date)
+  const episodeSlug = getRtvEpisodeSlug(episode)
+  const { prev, next } = getAdjacentEpisodes(episodeSlug)
   const embedUrl = `https://drive.google.com/file/d/${episode.driveId}/preview`
   const shareText = encodeURIComponent(
-    `Listen to ${episode.title} (${episode.formattedDate}) on Radio Nyra 99.9 FM-HD3: https://www.radionyra.com/rtv-news/${episode.date}`
+    `Listen to ${episode.title} (${episode.formattedDate}) on Radio Nyra 99.9 FM-HD3: https://www.radionyra.com/rtv-news/${episodeSlug}`
   )
 
   // Structured Schema Markup
@@ -373,7 +375,7 @@ export default async function RtvBulletinDetailPage({ params }: BulletinPageProp
           <div className="flex items-center justify-between gap-4 pt-6 border-t border-border/50 mb-12">
             {prev ? (
               <Link
-                href={`/rtv-news/${prev.date}`}
+                href={`/rtv-news/${getRtvEpisodeSlug(prev)}`}
                 className="group flex items-center gap-2 text-xs font-bold text-muted-foreground hover:text-foreground"
               >
                 <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
@@ -395,7 +397,7 @@ export default async function RtvBulletinDetailPage({ params }: BulletinPageProp
 
             {next ? (
               <Link
-                href={`/rtv-news/${next.date}`}
+                href={`/rtv-news/${getRtvEpisodeSlug(next)}`}
                 className="group flex items-center gap-2 text-xs font-bold text-muted-foreground hover:text-foreground text-right"
               >
                 <div>
@@ -415,10 +417,10 @@ export default async function RtvBulletinDetailPage({ params }: BulletinPageProp
               Recent RTV Telugu News Bulletins
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-              {RTV_TELUGU_NEWS_EPISODES.filter((ep) => ep.date !== episode.date).map((ep) => (
+              {RTV_TELUGU_NEWS_EPISODES.filter((ep) => ep.id !== episode.id).map((ep) => (
                 <Link
                   key={ep.id}
-                  href={`/rtv-news/${ep.date}`}
+                  href={`/rtv-news/${getRtvEpisodeSlug(ep)}`}
                   className="p-3.5 bg-background border border-border rounded-xl hover:border-primary/50 transition-colors block text-xs group"
                 >
                   <span className="font-bold text-foreground block group-hover:text-primary transition-colors">

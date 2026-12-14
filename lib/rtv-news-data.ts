@@ -1,5 +1,6 @@
 export interface RtvNewsEpisode {
   id: string
+  slug?: string
   filename: string
   title: string
   dayNumber: number
@@ -38,6 +39,9 @@ const DRIVE_IDS = {
   day18: "1Erw_Y3NyQFL3bOo43aqHceTZnWpV5K97",
   day19: "1xQEBW5Aws9ToOUJanV68-r_6ubTHsrfT",
   day20: "1gb0JBvM19szWUdrgtW7sh5pYi0DamlCQ",
+  day21: "1MUWsmyf25hqUhr3VN-gW7s7trO1R10AG",
+  day22: "1gqri5XKP4GogNvb9zcTVMN9Mku5BEYv_",
+  day23: "1i2zu6ue8YZ-OoUeTAVKiukL4313ueGvB",
 }
 
 // Converts a Google Drive file ID to a streamable audio URL
@@ -46,6 +50,67 @@ export function driveAudioUrl(fileId: string): string {
 }
 
 export const RTV_TELUGU_NEWS_EPISODES: RtvNewsEpisode[] = [
+  {
+    id: "Day 23",
+    slug: "2026-12-07-day-23",
+    filename: "Day 23.mp3",
+    title: "RTV Telugu Daily News - Day 23",
+    dayNumber: 23,
+    date: "2026-12-07",
+    formattedDate: "Dec 7, 2026",
+    sizeFormatted: "Audio bulletin",
+    url: driveAudioUrl(DRIVE_IDS.day23),
+    driveId: DRIVE_IDS.day23,
+    language: "Telugu",
+    station: "99.9 FM-HD3",
+    description: "RTV Telugu daily news bulletin for Radio Nyra listeners, available on-demand as Day 23.",
+    topics: ["RTV Telugu News", "Daily Bulletin"],
+    keyHighlights: [
+      "The full Day 23 RTV Telugu news bulletin is available to stream.",
+      "Recorded for Radio Nyra Telugu listeners on 99.9 FM-HD3.",
+    ],
+    transcriptSummary: "RTV Telugu Daily News bulletin, Day 23.",
+  },
+  {
+    id: "Day 22",
+    filename: "Day 22.mp3",
+    title: "RTV Telugu Daily News - Day 22",
+    dayNumber: 22,
+    date: "2026-12-07",
+    formattedDate: "Dec 7, 2026",
+    sizeFormatted: "Audio bulletin",
+    url: driveAudioUrl(DRIVE_IDS.day22),
+    driveId: DRIVE_IDS.day22,
+    language: "Telugu",
+    station: "99.9 FM-HD3",
+    description: "RTV Telugu daily news bulletin for Radio Nyra listeners, available on-demand as Day 22.",
+    topics: ["RTV Telugu News", "Daily Bulletin"],
+    keyHighlights: [
+      "The full Day 22 RTV Telugu news bulletin is available to stream.",
+      "Recorded for Radio Nyra Telugu listeners on 99.9 FM-HD3.",
+    ],
+    transcriptSummary: "RTV Telugu Daily News bulletin, Day 22.",
+  },
+  {
+    id: "Day 21",
+    filename: "Day 21.mp3",
+    title: "RTV Telugu Daily News - Day 21",
+    dayNumber: 21,
+    date: "2026-12-05",
+    formattedDate: "Dec 5, 2026",
+    sizeFormatted: "Audio bulletin",
+    url: driveAudioUrl(DRIVE_IDS.day21),
+    driveId: DRIVE_IDS.day21,
+    language: "Telugu",
+    station: "99.9 FM-HD3",
+    description: "RTV Telugu daily news bulletin for Radio Nyra listeners, available on-demand as Day 21.",
+    topics: ["RTV Telugu News", "Daily Bulletin"],
+    keyHighlights: [
+      "The full Day 21 RTV Telugu news bulletin is available to stream.",
+      "Recorded for Radio Nyra Telugu listeners on 99.9 FM-HD3.",
+    ],
+    transcriptSummary: "RTV Telugu Daily News bulletin, Day 21.",
+  },
   {
     id: "Day 20",
     filename: "Day 20.mp3",
@@ -476,16 +541,22 @@ export const RTV_TELUGU_NEWS_EPISODES: RtvNewsEpisode[] = [
   },
 ]
 
-export function getRtvEpisodeByDate(date: string): RtvNewsEpisode | undefined {
-  return RTV_TELUGU_NEWS_EPISODES.find((ep) => ep.date === date)
+export function getRtvEpisodeSlug(episode: Pick<RtvNewsEpisode, "slug" | "date">): string {
+  return episode.slug ?? episode.date
+}
+
+export function getRtvEpisodeByDate(dateOrSlug: string): RtvNewsEpisode | undefined {
+  return RTV_TELUGU_NEWS_EPISODES.find((ep) => getRtvEpisodeSlug(ep) === dateOrSlug || ep.date === dateOrSlug)
 }
 
 export function getAllRtvDates(): string[] {
-  return RTV_TELUGU_NEWS_EPISODES.map((ep) => ep.date)
+  return RTV_TELUGU_NEWS_EPISODES.map((ep) => getRtvEpisodeSlug(ep))
 }
 
-export function getAdjacentEpisodes(currentDate: string) {
-  const index = RTV_TELUGU_NEWS_EPISODES.findIndex((ep) => ep.date === currentDate)
+export function getAdjacentEpisodes(currentDateOrSlug: string) {
+  const index = RTV_TELUGU_NEWS_EPISODES.findIndex(
+    (ep) => getRtvEpisodeSlug(ep) === currentDateOrSlug || ep.date === currentDateOrSlug,
+  )
   if (index === -1) return { prev: null, next: null }
   return {
     next: index > 0 ? RTV_TELUGU_NEWS_EPISODES[index - 1] : null, // more recent

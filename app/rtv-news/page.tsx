@@ -4,7 +4,7 @@ import { Navigation } from "@/components/navigation"
 import { FrequencyBar } from "@/components/frequency-bar"
 import { Footer } from "@/components/footer"
 import { RtvPlayer } from "@/components/rtv-player"
-import { RTV_TELUGU_NEWS_EPISODES } from "@/lib/rtv-news-data"
+import { RTV_TELUGU_NEWS_EPISODES, getRtvEpisodeSlug } from "@/lib/rtv-news-data"
 import { Radio, Newspaper, Clock, MapPin, Sparkles, Volume2, Globe, ChevronRight, Calendar, ArrowRight } from "lucide-react"
 
 export const metadata: Metadata = {
@@ -97,7 +97,7 @@ export default function RtvNewsPage() {
               {RTV_TELUGU_NEWS_EPISODES.map((ep) => (
                 <Link
                   key={ep.id}
-                  href={`/rtv-news/${ep.date}`}
+                  href={`/rtv-news/${getRtvEpisodeSlug(ep)}`}
                   className="p-5 rounded-2xl bg-card border border-border hover:border-red-500/50 hover:shadow-md transition-all flex flex-col justify-between group"
                 >
                   <div>

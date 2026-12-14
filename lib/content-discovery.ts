@@ -1,7 +1,7 @@
 import { BLOG_POSTS } from "@/lib/blog-data"
 import { pastEvents, upcomingEvents } from "@/lib/event-data"
 import { PARTNERS } from "@/lib/partners"
-import { RTV_TELUGU_NEWS_EPISODES } from "@/lib/rtv-news-data"
+import { RTV_TELUGU_NEWS_EPISODES, getRtvEpisodeSlug } from "@/lib/rtv-news-data"
 import { getStationsList, STATIONS } from "@/lib/stations"
 import { SITE_VIDEOS, type YouTubeVideoItem } from "@/lib/youtube-service"
 import { RADIO_CONTENT, RADIO_SHOWS } from "@/lib/radio-content"
@@ -395,13 +395,13 @@ export function getPopularVideos() {
 
 export function getNewsItems(): NewsItem[] {
   const rtvItems: NewsItem[] = RTV_TELUGU_NEWS_EPISODES.map((episode) => ({
-    id: `rtv-${episode.date}`,
+    id: `rtv-${getRtvEpisodeSlug(episode)}`,
     title: episode.title,
     excerpt: episode.description,
     category: "RTV Telugu News",
     date: episode.date,
     dateLabel: episode.formattedDate,
-    href: `/rtv-news/${episode.date}`,
+    href: `/rtv-news/${getRtvEpisodeSlug(episode)}`,
     image: "/images/rtv/rtv-news-poster.jpg",
     source: "RTV News",
   }))

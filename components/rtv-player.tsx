@@ -8,7 +8,7 @@ import {
   VolumeX, Download, FileText, Share2, Check, Music2
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { RTV_TELUGU_NEWS_EPISODES, type RtvNewsEpisode } from "@/lib/rtv-news-data"
+import { RTV_TELUGU_NEWS_EPISODES, getRtvEpisodeSlug, type RtvNewsEpisode } from "@/lib/rtv-news-data"
 
 interface RtvPlayerProps {
   showArchive?: boolean
@@ -522,7 +522,7 @@ export function RtvPlayer({ showArchive = true }: RtvPlayerProps) {
                       <span className="font-mono text-[10px]">{ep.sizeFormatted}</span>
                       <div className="flex items-center gap-2">
                         <Link
-                          href={`/rtv-news/${ep.date}`}
+                          href={`/rtv-news/${getRtvEpisodeSlug(ep)}`}
                           onClick={(e) => e.stopPropagation()}
                           className="text-[10px] text-zinc-400 hover:text-white flex items-center gap-0.5 underline decoration-zinc-600 hover:decoration-white"
                           title="View full bulletin, transcript & share"

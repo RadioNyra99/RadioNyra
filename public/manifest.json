@@ -9,7 +9,7 @@
   "orientation": "portrait",
   "icons": [
     {
-      "src": "/temp_aohdc_icon.png",
+      "src": "/android-icon.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"

@@ -3,10 +3,10 @@
 import { useState } from "react"
 import Link from "next/link"
 import {
-  Clock3,
   Eye,
   Headphones,
   Instagram,
+  MapPin,
   Mail,
   MessageCircle,
   Play,
@@ -16,7 +16,7 @@ import {
   Youtube,
   type LucideIcon,
 } from "lucide-react"
-import { AUDIENCE_STATS, YOUTUBE_STATS } from "@/lib/radio-content"
+import { AUDIENCE_STATS, RADIO_CONTENT, YOUTUBE_STATS } from "@/lib/radio-content"
 import { showAudioPlayer } from "@/lib/audio-player-utils"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
@@ -58,7 +58,7 @@ const platforms: Array<{
 ]
 
 const audienceIcons: LucideIcon[] = [Headphones, Mail, MessageCircle, Instagram, Eye, Radio, Share2]
-const youtubeIcons: LucideIcon[] = [Youtube, Play, Eye, Clock3]
+const youtubeIcons: LucideIcon[] = [Youtube, Play, Eye, MapPin]
 
 export function AudienceReachSection() {
   const [activeHelpKey, setActiveHelpKey] = useState<PlatformHelpKey | null>(null)
@@ -137,6 +137,11 @@ export function AudienceReachSection() {
 }
 
 export function YoutubeAnalyticsSection() {
+  const youtubeStats = [
+    ...YOUTUBE_STATS,
+    { value: RADIO_CONTENT.youtubeChannelInfo.country, label: "channel location" },
+  ]
+
   return (
     <section className="relative overflow-hidden bg-gradient-to-br from-[#35100f] via-[#171313] to-black py-12 text-white sm:py-16">
       <div aria-hidden className="pointer-events-none absolute inset-0 opacity-70" style={{ background: "radial-gradient(ellipse at 10% 0%, rgba(220,38,38,.22), transparent 45%)" }} />
@@ -146,7 +151,7 @@ export function YoutubeAnalyticsSection() {
         <p className="mt-2 text-sm text-white/65">Streaming Indian Subcontinent content since February 2021</p>
 
         <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-          {YOUTUBE_STATS.map((stat, index) => {
+          {youtubeStats.map((stat, index) => {
             const Icon = youtubeIcons[index] ?? Star
             return (
               <article key={stat.label} className="rounded-2xl border border-red-500/20 bg-white/[.055] px-3 py-5 sm:px-5 sm:py-6">

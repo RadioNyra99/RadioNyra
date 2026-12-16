@@ -43,7 +43,7 @@ export default async function BlogPostPage({ params }: { params: Params }) {
         "@type": "Article",
         headline: post.title,
         description: post.excerpt,
-        image: post.featuredImage?.url ? `https://www.radionyra.com${post.featuredImage.url}` : "https://www.radionyra.com/images/radio-nyra-logo.jpg",
+        image: post.featuredImage?.url ? `https://www.radionyra.com${post.featuredImage.url}` : "https://www.radionyra.com/images/radio-nyra-logo.png",
         datePublished: post.date,
         dateModified: post.date,
         author: {
@@ -55,7 +55,7 @@ export default async function BlogPostPage({ params }: { params: Params }) {
             name: "Radio Nyra",
             logo: {
                 "@type": "ImageObject",
-                url: "https://www.radionyra.com/images/radio-nyra-logo.jpg",
+                url: "https://www.radionyra.com/images/radio-nyra-logo.png",
             },
         },
         mainEntityOfPage: {

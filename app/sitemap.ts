@@ -82,7 +82,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const newsRoutes = RTV_TELUGU_NEWS_EPISODES.map((episode) => `/rtv-news/${getRtvEpisodeSlug(episode)}`)
   const blogRoutes = BLOG_POSTS.map((post) => `/blog/${post.slug}`)
 
-  return [...fixedRoutes, ...cityRoutes, ...newsRoutes, ...blogRoutes].map((route) => ({
+  const allRoutes = [...fixedRoutes, ...cityRoutes, ...newsRoutes, ...blogRoutes]
+  const lastModified = new Date("2026-12-16")
+
+  return allRoutes.map((route) => ({
     url: `${baseUrl}${route}`,
+    lastModified,
+    changeFrequency: route === "" ? "daily" : route.startsWith("/blog") || route.startsWith("/rtv-news") ? "weekly" : "monthly",
+    priority: route === "" ? 1 : route.startsWith("/markets") || route.startsWith("/north-carolina") ? 0.8 : 0.7,
   }))
 }

@@ -29,11 +29,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.radionyra.com'),
   title: {
-    default: "Radio Nyra | Hindi & Telugu Radio, News & Podcasts",
+    default: "Raleigh-Durham Hindi & Telugu Radio",
     template: "%s | Radio Nyra"
   },
   description:
-    "Listen live to Radio Nyra Hindi and Telugu radio, and explore music, community news, shows, podcasts, interviews, and events.",
+    "Listen to Hindi and Telugu radio live in Raleigh-Durham, NC. Radio Nyra brings Bollywood music, local Indian community news, events, shows, and podcasts to the Triangle.",
   manifest: "/manifest.json",
   keywords: [
     "Radio Nyra", "Indian Radio USA", "Telugu Radio USA", "Hindi Radio USA",
@@ -57,8 +57,8 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://www.radionyra.com",
     siteName: "Radio Nyra",
-    title: "Radio Nyra | Hindi & Telugu Radio, News & Podcasts",
-    description: "Listen live to Radio Nyra Hindi and Telugu radio, and explore music, community news, shows, podcasts, interviews, and events.",
+    title: "Raleigh-Durham Hindi & Telugu Radio | Radio Nyra",
+    description: "Listen to Hindi and Telugu radio live in Raleigh-Durham, NC. Radio Nyra brings Bollywood music, local Indian community news, events, shows, and podcasts to the Triangle.",
     images: [
       {
         url: "/og-image.png",
@@ -70,8 +70,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Radio Nyra | Hindi & Telugu Radio",
-    description: "Hindi and Telugu radio, podcasts, news, interviews, and community stories from Radio Nyra.",
+    title: "Raleigh-Durham Hindi & Telugu Radio | Radio Nyra",
+    description: "Live Hindi and Telugu radio, Bollywood music, local news, and community events in Raleigh-Durham and the Triangle.",
     images: ["/og-image.png"],
   },
   icons: {
@@ -103,7 +103,7 @@ export default function RootLayout({
         "@id": "https://www.radionyra.com/#organization",
         "name": "Radio Nyra",
         "url": "https://www.radionyra.com",
-        "logo": "https://www.radionyra.com/images/radio-nyra-logo.jpg",
+        "logo": "https://www.radionyra.com/images/radio-nyra-logo.png",
         "contactPoint": {
           "@type": "ContactPoint",
           "telephone": "+1-919-294-4800",
@@ -124,7 +124,7 @@ export default function RootLayout({
         "@id": "https://www.radionyra.com/#station",
         "name": "Radio Nyra",
         "url": "https://www.radionyra.com",
-        "logo": "https://www.radionyra.com/images/radio-nyra-logo.jpg",
+        "logo": "https://www.radionyra.com/images/radio-nyra-logo.png",
         "parentOrganization": {
           "@type": "Organization",
           "@id": "https://www.radionyra.com/#organization"

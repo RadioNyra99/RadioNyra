@@ -8,9 +8,9 @@ import { NC_CITIES } from "@/lib/nc-data"
 import { MapPin, Radio, Users, Building, ArrowRight, ShieldCheck, Sparkles } from "lucide-react"
 
 export const metadata: Metadata = {
-  title: "North Carolina Indian Subcontinent Community Hubs",
+  title: "Raleigh-Durham Indian Community, Events & Radio",
   description:
-    "Explore Radio Nyra's dedicated hubs across the Research Triangle: Morrisville, Cary, Raleigh, Durham, Apex, Chapel Hill, Wake Forest, and RTP. 99.9 FM HD4/HD3 radio coverage, local events, dining, and community resources.",
+    "Find Indian community events, local guides, and Hindi and Telugu radio across Raleigh-Durham and the Triangle, including Cary, Morrisville, Durham, Apex, and Chapel Hill.",
   alternates: { canonical: "/north-carolina" },
 }
 

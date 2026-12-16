@@ -8,17 +8,17 @@ export default function robots(): MetadataRoute.Robots {
             {
                 userAgent: 'Googlebot',
                 allow: '/',
-                disallow: ['/api/'],
+                disallow: ['/api/', '/admin/', '/analytics/', '/events/submit/', '/directory/submit/'],
             },
             {
                 userAgent: 'Bingbot',
                 allow: '/',
-                disallow: ['/api/'],
+                disallow: ['/api/', '/admin/', '/analytics/', '/events/submit/', '/directory/submit/'],
             },
             {
                 userAgent: '*',
                 allow: '/',
-                disallow: ['/api/'],
+                disallow: ['/api/', '/admin/', '/analytics/', '/events/submit/', '/directory/submit/'],
             },
         ],
         sitemap: 'https://www.radionyra.com/sitemap.xml',

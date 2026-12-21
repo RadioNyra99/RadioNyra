@@ -8,6 +8,7 @@ import {
   VolumeX, Download, FileText, Share2, Check, Music2
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { useAudio } from "@/components/audio-context"
 import { RTV_TELUGU_NEWS_EPISODES, getRtvEpisodeSlug, type RtvNewsEpisode } from "@/lib/rtv-news-data"
 
 interface RtvPlayerProps {
@@ -22,6 +23,7 @@ function formatTime(seconds: number): string {
 }
 
 export function RtvPlayer({ showArchive = true }: RtvPlayerProps) {
+  const { isPlaying: isRadioPlaying, pause: pauseRadio } = useAudio()
   const episodes = RTV_TELUGU_NEWS_EPISODES
   const [selectedEpisode, setSelectedEpisode] = useState<RtvNewsEpisode>(episodes[0])
   const [playerMode, setPlayerMode] = useState<"custom" | "drive">("custom")
@@ -57,12 +59,22 @@ export function RtvPlayer({ showArchive = true }: RtvPlayerProps) {
     }
   }, [selectedEpisode.id])
 
+  // Pause RTV bulletin audio if the live radio stream starts playing
+  useEffect(() => {
+    if (isRadioPlaying && isPlaying && audioRef.current) {
+      audioRef.current.pause()
+      setIsPlaying(false)
+    }
+  }, [isRadioPlaying, isPlaying])
+
   const togglePlay = () => {
     if (!audioRef.current) return
     if (isPlaying) {
       audioRef.current.pause()
       setIsPlaying(false)
     } else {
+      // Ensure live radio pauses so two audio streams never overlap
+      if (isRadioPlaying) pauseRadio()
       setIsLoading(true)
       audioRef.current
         .play()

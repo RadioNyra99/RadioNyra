@@ -23,35 +23,55 @@ export function FeaturedVideoGrid({ videos }: { videos: PodcastEpisode[] }) {
 
   useEffect(() => {
     let isMounted = true
+    const CACHE_KEY = "nyra_fresh_yt_videos"
+    const CACHE_TS_KEY = "nyra_fresh_yt_videos_ts"
+    const CACHE_TTL_MS = 15 * 60 * 1000
 
+    let hasFreshCache = false
     try {
-      const cached = sessionStorage.getItem("nyra_fresh_yt_videos")
+      const cached = sessionStorage.getItem(CACHE_KEY)
+      const cachedTs = Number(sessionStorage.getItem(CACHE_TS_KEY) ?? "0")
       if (cached) {
         const parsed = JSON.parse(cached)
         if (Array.isArray(parsed) && parsed.length > 0) {
           setEpisodeList(parsed)
+          if (Date.now() - cachedTs < CACHE_TTL_MS) {
+            hasFreshCache = true
+          }
         }
       }
-    } catch {}
+    } catch {
+      // Ignore sessionStorage read errors (e.g. private browsing restrictions)
+    }
 
-    async function checkFreshVideos() {
+    if (hasFreshCache) {
+      return () => {
+        isMounted = false
+      }
+    }
+
+    // Defer the background refresh so it never competes with initial paint/LCP.
+    const timer = setTimeout(async () => {
       try {
         const latest = await fetchLatestVideos(8)
         if (latest && latest.length > 0 && isMounted) {
           const mapped = latest.slice(0, 4).map(toPodcastEpisode)
           setEpisodeList(mapped)
           try {
-            sessionStorage.setItem("nyra_fresh_yt_videos", JSON.stringify(mapped))
-          } catch {}
+            sessionStorage.setItem(CACHE_KEY, JSON.stringify(mapped))
+            sessionStorage.setItem(CACHE_TS_KEY, String(Date.now()))
+          } catch {
+            // Ignore sessionStorage quota or privacy errors
+          }
         }
       } catch {
-        // Silently keep existing videos
+        // Silently keep build-time verified videos
       }
-    }
+    }, 2500)
 
-    checkFreshVideos()
     return () => {
       isMounted = false
+      clearTimeout(timer)
     }
   }, [])
 

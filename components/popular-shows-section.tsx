@@ -198,49 +198,52 @@ export function PopularShowsSection() {
   }
 
   return (
-    <section id="shows" className="py-8 sm:py-10 bg-zinc-950 text-white border-b border-zinc-800/80 relative overflow-hidden">
-      <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
+    <section id="shows" className="relative overflow-hidden border-b border-border bg-background py-10 text-foreground sm:py-14">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
         {/* Section Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5 sm:mb-6">
+        <div className="mb-6 flex flex-col justify-between gap-4 sm:mb-7 md:flex-row md:items-end">
           <div>
-            <div className="flex items-center gap-2 mb-1.5">
-              <Radio className="w-3.5 h-3.5 text-primary" />
-              <span className="text-[10px] font-black uppercase tracking-[0.25em] text-primary">
-                Radio Nyra On-Air Lineup
+            <div className="mb-1.5 flex items-center gap-2">
+              <Radio className="h-3.5 w-3.5 text-primary" aria-hidden />
+              <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-primary">
+                Hindi &amp; Telugu On-Air Lineup
               </span>
             </div>
-            <h2 className="text-xl sm:text-2xl lg:text-3xl font-black uppercase tracking-tight text-white italic">
+            <h2 className="text-2xl font-black tracking-tight text-foreground sm:text-3xl">
               Our Radio Shows
             </h2>
-            <p className="text-zinc-400 text-xs font-medium mt-0.5">
+            <p className="mt-1 max-w-2xl text-xs font-medium text-muted-foreground sm:text-sm">
               Hindi and Telugu music, local news, interviews, and community voices—hosted by the people who make Radio Nyra feel like home.
             </p>
           </div>
 
           {/* Controls: Filter Tabs + Sliding Arrows */}
-          <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+          <div className="flex flex-wrap items-center gap-2 self-start md:self-auto">
             {/* Filter Tabs */}
-            <div className="flex items-center gap-1 bg-zinc-900/90 p-1 rounded-full border border-zinc-800">
+            <div className="flex items-center gap-1 rounded-full border border-border bg-muted/60 p-1">
               <button
+                type="button"
                 onClick={() => setFilter("all")}
-                className={`px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider transition-all cursor-pointer ${
-                  filter === "all" ? "bg-primary text-white shadow-md shadow-primary/30" : "text-zinc-400 hover:text-white"
+                className={`cursor-pointer rounded-full px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-wider transition-all ${
+                  filter === "all" ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 All ({ALL_SHOWS.length})
               </button>
               <button
+                type="button"
                 onClick={() => setFilter("hindi")}
-                className={`px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider transition-all cursor-pointer ${
-                  filter === "hindi" ? "bg-primary text-white shadow-md shadow-primary/30" : "text-zinc-400 hover:text-white"
+                className={`cursor-pointer rounded-full px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-wider transition-all ${
+                  filter === "hindi" ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 Hindi (HD4)
               </button>
               <button
+                type="button"
                 onClick={() => setFilter("telugu")}
-                className={`px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider transition-all cursor-pointer ${
-                  filter === "telugu" ? "bg-primary text-white shadow-md shadow-primary/30" : "text-zinc-400 hover:text-white"
+                className={`cursor-pointer rounded-full px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-wider transition-all ${
+                  filter === "telugu" ? "bg-amber-500 text-[#0b1631] shadow-sm" : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 Telugu (HD3)
@@ -250,18 +253,20 @@ export function PopularShowsSection() {
             {/* Sliding Arrow Buttons */}
             <div className="flex items-center gap-1.5">
               <button
+                type="button"
                 onClick={() => scroll("left")}
                 aria-label="Slide Left"
-                className="w-8 h-8 rounded-full bg-zinc-900 border border-zinc-700/80 hover:bg-primary hover:border-primary text-white flex items-center justify-center transition-all shadow-md hover:scale-105 active:scale-95 cursor-pointer"
+                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-border bg-card text-foreground shadow-sm transition-all hover:border-primary hover:bg-primary hover:text-white active:scale-95"
               >
-                <ChevronLeft className="w-4 h-4" />
+                <ChevronLeft className="h-4 w-4" />
               </button>
               <button
+                type="button"
                 onClick={() => scroll("right")}
                 aria-label="Slide Right"
-                className="w-8 h-8 rounded-full bg-zinc-900 border border-zinc-700/80 hover:bg-primary hover:border-primary text-white flex items-center justify-center transition-all shadow-md hover:scale-105 active:scale-95 cursor-pointer"
+                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-border bg-card text-foreground shadow-sm transition-all hover:border-primary hover:bg-primary hover:text-white active:scale-95"
               >
-                <ChevronRight className="w-4 h-4" />
+                <ChevronRight className="h-4 w-4" />
               </button>
             </div>
           </div>
@@ -270,30 +275,33 @@ export function PopularShowsSection() {
         {/* Sliding Carousel Container with Fading Edges */}
         <div className="relative">
           {/* Fading left & right edge gradients */}
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-6 sm:w-12 bg-gradient-to-r from-zinc-950 to-transparent z-10" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-6 sm:w-12 bg-gradient-to-l from-zinc-950 to-transparent z-10" />
+          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-6 bg-gradient-to-r from-background to-transparent sm:w-10" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-6 bg-gradient-to-l from-background to-transparent sm:w-10" />
 
           {/* The Horizontal Sliding Track */}
           <div
             ref={scrollContainerRef}
-            className="flex overflow-x-auto snap-x snap-mandatory pb-3 px-1 gap-3.5 sm:gap-4 no-scrollbar scroll-smooth"
+            className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-1 pb-3"
             style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
           >
             {filteredShows.map((show) => {
               const isThisStationPlaying = isPlaying && currentStation.id === show.stationId
+              const isTelugu = show.language === "telugu"
 
               return (
                 <div
                   key={show.id}
-                  className="w-56 sm:w-64 shrink-0 snap-center group rounded-xl bg-zinc-900/80 border border-zinc-800/90 overflow-hidden flex flex-col justify-between hover:border-primary/60 transition-all duration-300 hover:shadow-xl hover:shadow-primary/10"
+                  className="group flex w-56 shrink-0 snap-center flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-all duration-300 hover:border-primary/45 hover:shadow-md sm:w-64"
                 >
                   <div>
                     {/* Host Show Poster Image */}
-                    <div className="relative aspect-square w-full overflow-hidden bg-zinc-950">
+                    <div className="relative aspect-square w-full overflow-hidden bg-muted">
                       <img
                         src={show.image}
                         alt={`${show.name} hosted by ${show.host}`}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        width={256}
+                        height={256}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                         loading="lazy"
                         decoding="async"
                         onError={(e) => {
@@ -301,29 +309,42 @@ export function PopularShowsSection() {
                           target.src = "/images/radio-nyra-logo.jpg"
                         }}
                       />
+                      <span
+                        className={`absolute left-3 top-3 rounded-full px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-wider shadow ${
+                          isTelugu
+                            ? "bg-amber-400 text-[#0b1631]"
+                            : "bg-primary text-white"
+                        }`}
+                      >
+                        {isTelugu ? "Telugu · HD3" : "Hindi · HD4"}
+                      </span>
                     </div>
 
                     {/* Show Details */}
-                    <div className="p-3 sm:p-3.5">
-                      <h3 className="text-sm sm:text-base font-black text-white group-hover:text-primary transition-colors italic tracking-tight leading-snug truncate">
+                    <div className="p-4">
+                      <h3 className="truncate text-sm font-black leading-snug tracking-tight text-foreground transition-colors group-hover:text-primary sm:text-base">
                         {show.name}
                       </h3>
-                      <p className="text-[10px] sm:text-[11px] font-bold text-amber-400 mt-0.5 uppercase tracking-wider truncate">
-                        Hosted by {show.host}
+                      <p className="mt-1 truncate text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                        Hosted by <span className="text-foreground">{show.host}</span>
                       </p>
-                      <p className="text-[10px] text-zinc-400 mt-1 truncate">{show.time}</p>
+                      <p className="mt-1 truncate text-[11px] text-muted-foreground">{show.time}</p>
                     </div>
                   </div>
 
                   {/* Card Action Footer */}
-                  <div className="p-3 sm:p-3.5 pt-0">
+                  <div className="px-4 pb-4">
                     <Button
                       onClick={() => playStation(show.stationId)}
-                      variant="outline"
+                      variant={isThisStationPlaying ? "default" : "outline"}
                       size="sm"
-                      className="w-full h-8 rounded-full border-zinc-800 bg-zinc-950/80 hover:bg-primary hover:text-white hover:border-primary text-zinc-200 text-[11px] font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5"
+                      className={`flex h-10 w-full cursor-pointer items-center justify-center gap-1.5 rounded-full text-xs font-bold transition-all ${
+                        isThisStationPlaying
+                          ? "bg-primary text-white hover:bg-primary/90"
+                          : "border-border bg-background hover:border-primary hover:bg-primary hover:text-white"
+                      }`}
                     >
-                      <Headphones className="w-3 h-3 text-primary group-hover:text-white" />
+                      <Headphones className="h-3.5 w-3.5" aria-hidden />
                       <span>{isThisStationPlaying ? "Now Playing" : "Tune In"}</span>
                     </Button>
                   </div>
@@ -331,6 +352,15 @@ export function PopularShowsSection() {
               )
             })}
           </div>
+        </div>
+
+        <div className="mt-5 flex justify-center sm:justify-end">
+          <Link
+            href="/schedule"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline sm:text-sm"
+          >
+            View full weekly schedule <ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
         </div>
       </div>
     </section>

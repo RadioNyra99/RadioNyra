@@ -14,7 +14,7 @@ export function MobileBottomNav() {
   const navItems = [
     { id: "home", label: "Home", icon: Home, href: "/", isActive: pathname === "/" },
     { id: "shows", label: "Shows", icon: Tv, href: "/shows", isActive: pathname?.startsWith("/shows") },
-    { id: "listen", label: "Listen", icon: isPlaying ? Pause : Radio, onClick: () => showAudioPlayer({ toggle: true }), isActive: false },
+    { id: "listen", label: isPlaying ? "On Air" : "Listen", icon: isPlaying ? Pause : Radio, onClick: () => showAudioPlayer({ toggle: true }), isActive: false },
     { id: "events", label: "Events", icon: CalendarDays, href: "/events", isActive: pathname?.startsWith("/events") },
     { id: "news", label: "News", icon: Newspaper, href: "/news", isActive: pathname?.startsWith("/news") },
   ]
@@ -33,7 +33,18 @@ export function MobileBottomNav() {
           const content = <><Icon className={cn("h-5 w-5 transition-transform duration-200 group-active:scale-90", item.isActive ? "text-primary" : isPlaying && item.id === "listen" ? "text-primary" : "text-muted-foreground group-hover:text-foreground")} aria-hidden /><span className={cn("mt-0.5 text-[10px] font-bold uppercase leading-none tracking-tight", item.isActive ? "text-primary" : "text-muted-foreground group-hover:text-foreground")}>{item.label}</span></>
 
           if (item.href) return <Link key={item.id} href={item.href} aria-current={item.isActive ? "page" : undefined} className="group flex h-full w-full flex-col items-center justify-center">{content}</Link>
-          return <button key={item.id} type="button" onClick={item.onClick} aria-label={item.label} className="group flex h-full w-full flex-col items-center justify-center bg-transparent focus-visible:z-10">{content}</button>
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={item.onClick}
+              aria-label={isPlaying ? "Pause live radio" : "Listen live to Radio Nyra"}
+              aria-pressed={isPlaying}
+              className="group flex h-full w-full flex-col items-center justify-center bg-transparent focus-visible:z-10"
+            >
+              {content}
+            </button>
+          )
         })}
       </div>
     </nav>

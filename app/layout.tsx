@@ -93,7 +93,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID
+  const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || 'G-62N67Q1BNB'
   const gtmId = process.env.NEXT_PUBLIC_GTM_ID
   const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID
   const schemaMarkup = {
